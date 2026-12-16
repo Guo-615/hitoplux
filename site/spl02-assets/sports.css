@@ -1,0 +1,15 @@
+.sports .cat .cat-media img[src^="spl01-"]{width:112%;max-width:none;height:180%;top:-33%;left:-9.5%;filter:none}
+.sports .cat .cat-media img[src^="spl02-"]{width:96%;max-width:none;height:160%;top:-10%;left:0;filter:none}
+@media(min-width:1200px){
+ .sports .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sports .cat-media{aspect-ratio:1.17}
+ .sports .cat-meta{padding:19px 17px 22px;align-items:start}
+ .sports .cat-meta p{font-size:.89rem}
+}
+@media(min-width:641px) and (max-width:1199px){
+ .sports .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sports .cat-media{aspect-ratio:1.62}
+ .sports .cat .cat-media img[src^="spl02-"]{top:-8%}
+}
+@media(max-width:640px){.sports .grid{grid-template-columns:1fr}}
+

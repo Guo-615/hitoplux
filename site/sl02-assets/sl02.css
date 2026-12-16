@@ -1,0 +1,47 @@
+/* Keep the full studio photographs and align the luminaire within each frame. */
+.sl02 .stage img{width:119%;height:111%;max-width:none;transform:translateY(calc(var(--lift,0px) * .28 - 3%))}
+.sl02 .stage img[src$="profile.webp"]{width:129%;height:160%;transform:translateY(calc(var(--lift,0px) * .25 - 3%))}
+.sl02 .stage img[src$="entry.webp"]{height:140%;transform:translate(-4%,calc(var(--lift,0px) * .25 + 1%))}
+.sl02 .stage img[src$="back.webp"]{height:112%;transform:translate(4%,calc(var(--lift,0px) * .25))}
+.sl02 .stage img[src$="optic-9.webp"]{height:118%;transform:translate(-2%,calc(var(--lift,0px) * .25 - 6%))}
+.sl02 .thumbs img{scale:1.23}
+.sl02 .thumbs img[src$="profile.webp"]{scale:1.38;translate:0 -4%}
+.sl02 .thumbs img[src$="entry.webp"]{scale:1.45;translate:-5% 0}
+.sl02 .thumbs img[src$="back.webp"]{translate:4% 0}
+.sl02 .thumbs img[src$="optic-9.webp"]{translate:0 -6%}
+.sl02 .output-scale{margin:28px 0}
+.sl02 .scale-track{height:5px;background:#e0d8ca;border-radius:4px;overflow:hidden}
+.sl02 #scaleFill{height:100%;background:var(--flare);transform-origin:left;transform:scaleX(.5);transition:transform .55s var(--ease)}
+.sl02 .scale-label{margin-top:8px;display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.sl02 .selected-quote{gap:.32em}
+.sl02 #choice{font-size:inherit}
+.sl02 .selected-quote span:last-child{margin-left:10px}
+.sl02 .dims-grid figure{padding:clamp(8px,1.3vw,20px)}
+.sl02 .dims-grid img{height:auto;aspect-ratio:603/607;flex:none}
+.sl02 .range-media{padding:0}
+.sl02 .badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 6px;max-width:660px}
+.sl02 .badges figure{width:auto}
+.sl02 .badges img{mix-blend-mode:multiply}
+.sl02 .certs-grid{gap:28px}
+.sl02 .keys li{padding-inline:11px}
+@media(max-width:1190px){.sl02 .badges{width:100%}}
+@media(max-width:960px){.sl02 .dims-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){
+ .sl02 .dims-grid{grid-template-columns:1fr}
+ .sl02 .dims-grid figure{max-width:400px}
+ .sl02 .badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sl02 .keys li{padding-inline:3px}
+ .sl02 .readout dd{font-size:1.03rem}
+}
+@media(max-width:370px){.sl02 .keys li{font-size:.75rem}}
+.sl02 .stage img[src$="optic-16.webp"]{height:133%;transform:translate(-2%,calc(var(--lift,0px) * .25 + 1%))}
+.sl02 .stage img[src$="optic-9.webp"]{height:134%;transform:translate(-2%,calc(var(--lift,0px) * .25 - 6%))}
+.sl02 .stage img[src$="back.webp"]{height:128%}
+.sl02 .stage img[src$="entry.webp"]{height:151%}
+.sl02 .keys li:first-child{white-space:nowrap}
+@media(max-width:360px){.sl02 .keys li:first-child{white-space:normal}}
+.sl02 .thumbs button{padding:0}
+.sl02 .thumb-frame{display:block;overflow:hidden;width:100%;height:100%}
+.sl02 .thumbs img{scale:1.10}
+.sl02 .thumbs img[src$="profile.webp"]{scale:1.24}
+.sl02 .thumbs img[src$="entry.webp"]{scale:1.28}

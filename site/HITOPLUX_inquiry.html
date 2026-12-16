@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inquiry — HITOPLUX</title><meta name="description" content="Send a project inquiry to HITOPLUX: product family, model, quantity, application and site constraints. Reply within one business day."><meta name="theme-color" content="#201f1c">
+<link rel="stylesheet" href="lighting.css">
+<script defer src="lighting.js"></script>
+<noscript><style>[data-rv],[data-rv] .line>span{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body class="inquiry inquiry">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><i></i>HITOPLUX</a>
+    <nav aria-label="Main navigation" id="links">
+      <a href="HITOPLUX_products.html">Products</a>
+      <a href="../index.html#engineering">Engineering</a>
+      <a href="../index.html#company">Company</a>
+      <a href="../index.html#applications">Applications</a>
+      <a href="HITOPLUX_inquiry.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="start" href="HITOPLUX_products.html">All products <span aria-hidden="true">↗</span></a>
+    <button class="toggle" type="button" aria-controls="links" aria-expanded="false" aria-label="Open menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+  <section class="inq">
+    <div class="inq-grid">
+      <div class="inq-copy" data-rv>
+        <span class="kicker">Inquiry</span>
+        <h1>Tell us what<br>the project needs<em>.</em></h1>
+        <p class="inq-lede">Send the application, the target and the constraints. We come back with a fixture shortlist and a photometric direction &mdash; usually within one business day.</p>
+        <div class="inq-contact">
+          <a href="mailto:sales@hitoplux.com">sales@hitoplux.com</a>
+          <a class="phone" href="tel:+8617727987807">+86 177 2798 7807</a>
+          <span>Building A2, No.2, Xiti 1st Road,<br>Hetang Town, Pengjiang District,<br>Jiangmen City, Guangdong, China</span>
+        </div>
+        <div class="inq-promise"><b>One <br>business day</b><span>Typical reply for project inquiries, <br>OEM &amp; ODM briefs and sample requests.</span></div>
+      </div>
+
+      <form class="form-card" id="inq-form" data-rv style="--d:.12">
+        <div class="field">
+          <label for="inq-family">Product family <em>*</em></label>
+          <select id="inq-family" name="family" required>
+            <option value="" disabled selected>Select a family</option>
+            <optgroup label="Outdoor Lighting">
+              <option>Floodlights</option>
+              <option>Street lights</option>
+              <option>Stadium lights</option>
+              <option>Tunnel lights</option>
+              <option>Garden lights</option>
+            </optgroup>
+            <optgroup label="Industrial Lighting">
+              <option>Highbays</option>
+              <option>Linear highbays</option>
+            </optgroup>
+            <optgroup label="Indoor Lighting">
+              <option>Panel lights</option>
+            </optgroup>
+            <optgroup label="Special Lighting">
+              <option>Working lights</option>
+              <option>Elevator panel lights</option>
+            </optgroup>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="inq-model">Model / wattage</label><input id="inq-model" name="model" placeholder="e.g. HL-SL01 &middot; 120 W"></div>
+          <div class="field"><label for="inq-qty">Quantity</label><input id="inq-qty" name="qty" type="number" min="1" placeholder="e.g. 120"></div>
+        </div>
+
+        <div class="field">
+          <label for="inq-app">Application</label>
+          <select id="inq-app" name="app">
+            <option value="" disabled selected>Where will it go?</option>
+            <option>Highway / arterial road</option>
+            <option>Urban street / residential</option>
+            <option>Park / plaza / pathway</option>
+            <option>Stadium / sports field</option>
+            <option>Car park</option>
+            <option>Tunnel</option>
+            <option>Industrial / warehouse</option>
+            <option>Facade / architectural</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inq-details">Project details <em>*</em></label>
+          <textarea id="inq-details" name="details" required placeholder="Road class or pitch size, pole height and spacing, target illuminance, timeline, approvals&hellip;"></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field"><label for="inq-name">Name <em>*</em></label><input id="inq-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="inq-company">Company</label><input id="inq-company" name="company" autocomplete="organization"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="inq-email">Email <em>*</em></label><input id="inq-email" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="inq-phone">Phone / WhatsApp</label><input id="inq-phone" name="phone" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="inq-country">Country / region</label><input id="inq-country" name="country" autocomplete="country-name"></div>
+
+        <button class="btn-submit" type="submit">Prepare inquiry email <span>&rarr;</span></button>
+        <p class="form-note">Your email app will open with a draft. Press Send there to submit your inquiry. By sending you agree to be contacted about this project only. No newsletters, no lists.</p>
+        <p class="form-status" id="form-status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner"><span>HITOPLUX &middot; Inquiry</span><span>&copy; 2026 &middot; Shenzhen HITOPLUX Optoelectronic Co., Ltd</span></div>
+</footer>
+
+<script>
+(function(){
+  var rv = document.querySelectorAll('[data-rv]');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){
+        if(entries[i].isIntersecting){ entries[i].target.classList.add('in'); io.unobserve(entries[i].target); }
+      }
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    for(var r=0;r<rv.length;r++) io.observe(rv[r]);
+  } else {
+    for(var r2=0;r2<rv.length;r2++) rv[r2].classList.add('in');
+  }
+
+
+})();
+</script>
+
+<script>
+(function(){
+  var form = document.getElementById('inq-form');
+  var status = document.getElementById('form-status');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var d = new FormData(form);
+    var map = {family:'Product family', model:'Model / wattage', qty:'Quantity', app:'Application', details:'Project details', name:'Name', company:'Company', email:'Email', phone:'Phone', country:'Country / region'};
+    var lines = [];
+    for (var k in map) {
+      var v = (d.get(k) || '').toString().trim();
+      if (v) lines.push(map[k] + ': ' + v);
+    }
+    var subject = 'Inquiry — ' + ((d.get('family') || 'general').toString()) + (d.get('model') ? ' · ' + d.get('model') : '');
+    var href = 'mailto:sales@hitoplux.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+    window.location.href = href;
+    status.textContent = 'Your email app should open with the inquiry prefilled — press send there and we take it from there.';
+  });
+})();
+</script>
+</body></html>

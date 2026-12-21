@@ -635,6 +635,11 @@ h3{font-weight:660;font-size:clamp(1.35rem,1rem + .65vw,1.625rem);letter-spacing
 .arrow{width:1.1em;height:1.1em;flex:none}
 a:focus-visible,button:focus-visible{outline:3px solid #d77942;outline-offset:4px}
 .nav{height:84px;padding:0 var(--edge)}
+:is(.site-head,.footer-brand) .brand img{display:block;height:64px;width:auto}
+@media(min-width:961px) and (max-height:800px){:is(.site-head,.footer-brand) .brand img{height:58px}}
+@media(max-width:960px){:is(.site-head,.footer-brand) .brand img{height:52px}}
+@media(max-width:760px){:is(.site-head,.footer-brand) .brand img{height:48px}}
+.family--lead .family-link:after{z-index:3}
 .brand,.footer-brand .brand{font-weight:800;letter-spacing:-.048em;font-size:1.55rem;gap:12px}
 .brand .mark{background:#ed7136;width:11px;height:11px}
 .nav-links{gap:clamp(22px,2.6vw,42px)}
@@ -702,7 +707,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #d77942;outline-offset:4p
 .family-media,.family--lead .family-media{padding:46px 19px 20px}
 .family-media img,.family--lead .family-media img{position:absolute;top:20%;height:73%;width:80%;max-height:none;object-fit:contain;filter:saturate(.72) contrast(1.08)}
 .family--lead .family-media img{width:88%;top:15%;rotate:10deg}
-.family:nth-child(4) img{height:74%;top:19%}
+.family:nth-child(4) img{height:86%;top:9%;max-width:210px;object-fit:cover}
+.family--parking .family-media{mix-blend-mode:multiply}
 .family:not(.family--lead) .family-body{align-items:center;padding:0 20px 20px;gap:6px}
 .family:not(.family--lead) h3{font-size:clamp(1.1rem,1.45vw,1.38rem)}
 .family:not(.family--lead) .family-link{font-size:1rem;border:1px solid #c2bcb1;border-radius:50%;width:37px;height:37px;flex:none;justify-content:center}
@@ -994,6 +1000,10 @@ h2{word-spacing:.03em}
 .hero-product img{transform:translateY(var(--py,0px))}
 .rail a.on b{opacity:1;transform:none}
 .rail.on-dark a b{background:var(--ink);color:var(--cream)}
+@media(max-width:1720px){
+  .rail a b{pointer-events:none}
+  .rail a.on:is([href="#products"],[href="#applications"]):not(:hover,:focus-visible) b{opacity:0}
+}
 .scroll-cue .stem{height:28px}
 .hero h1 .line>span,[data-rv="mask"] .line>span{transform:translateY(121%)}
 .is-ready .hero h1 .line>span,[data-rv="mask"].in .line>span{transform:none}
@@ -1001,6 +1011,94 @@ h2{word-spacing:.03em}
   .hero .kicker,.hero h1{translate:0 var(--copy-shift,0px)}
   .hero .lede,.hero-actions{translate:0 calc(var(--copy-shift,0px) * .28)}
 }
+/* Featured families */
+.hero-visual{touch-action:pan-y pinch-zoom;--control-y:8.5%}
+.hero .hero-product-wrap{position:absolute;inset:0;margin:auto;height:100%;max-width:100%}
+.hero-slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none}
+.hero-slide.current{visibility:visible;opacity:1;pointer-events:auto}
+.hero-slide img{user-select:none;-webkit-user-drag:none}
+.hero-slide .hero-product{justify-self:center}
+.hero-slide:not(:first-child) .hero-product{width:95%;height:100%;position:absolute;display:grid;place-items:center;transform:none}
+.hero-slide:not(:first-child) img{width:100%;height:100%;object-fit:contain;position:absolute}
+.hero-slide[data-series="sports"] .hero-product{height:90%;top:2%}
+.hero-slide[data-series="floods"] .hero-product{height:78%;top:6%}
+.hero-slide[data-series="floods"] img{filter:saturate(.83) contrast(1.03)}
+.hero-spec{z-index:2;bottom:var(--control-y);pointer-events:none}
+.hero .lede{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero .lede .family-intro{grid-area:1/1;align-self:start;text-wrap:inherit}
+.family-intro[aria-hidden="true"]{visibility:hidden;pointer-events:none;user-select:none}
+.hero-slide:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:5px}
+
+@media(min-width:961px) and (max-height:800px){.hero-visual{--control-y:6%}}
+@media(min-width:761px) and (max-width:960px){.hero-visual{--control-y:8%}.hero .hero-spec{font-size:.65rem;letter-spacing:.05em}}
+@media(max-width:760px){
+ .hero-visual{--control-y:0px}
+ .hero .hero-product-wrap{max-width:524px}
+ .hero-slide[data-series="sports"] .hero-product{height:88%;top:-2%}
+ .hero-slide[data-series="floods"] .hero-product{height:79%;top:1%}
+}
+@media(max-width:358px){.hero .hero-spec{font-size:.56rem}.hero .hero-spec strong{font-size:.85rem}}
+
+
+/* Use fixed text slots so the second link and the hero baseline stay put. */
+.hero .glide-stack{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.hero-actions .glide-stack{grid-template-columns:max-content;white-space:nowrap;text-align:center}
+.hero .glide-stack > *{grid-area:1/1}
+.hero .glide-stack > [aria-hidden="true"]{visibility:hidden;pointer-events:none;user-select:none}
+.hero .hero-spec.glide-stack > *{display:grid;gap:inherit}
+.hero .hero-spec.glide-stack{justify-items:end}
+.hero .hero-visual{isolation:isolate}
+.hero-orbit{pointer-events:none}
+.hero-orbit svg{display:block;transform-origin:50% 50%;overflow:visible}
+.hero-orbit .lens-arc,.hero-orbit .lens-wash{position:absolute;inset:0;border-radius:50%;opacity:0;pointer-events:none}
+.hero-orbit .lens-wash{inset:-18%;background:radial-gradient(ellipse 50% 50% at 50% 50%,#fffef8 0%,#fff9ed 34%,#ffcb804f 67%,#e8922e17 81%,transparent 100%)}
+.hero-orbit .lens-arc{
+  background:conic-gradient(from 0deg,transparent 8deg,rgba(251,167,76,.18) 58deg,rgba(255,248,209,.94) 86deg,#fff 93deg,transparent 101deg,transparent 209deg,rgba(236,122,44,.28) 251deg,transparent 286deg);
+  mask-image:radial-gradient(closest-side,transparent 48%,#0003 72%,#000b 93%,#000 96%,transparent 98%);
+  -webkit-mask-image:radial-gradient(closest-side,transparent 48%,#0003 72%,#000b 93%,#000 96%,transparent 98%);
+}
+.hero-visual .hero-slide .hero-product img.lens-glint{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  opacity:0;pointer-events:none;filter:sepia(.2) brightness(1.7) saturate(.78);
+  mask-image:linear-gradient(110deg,transparent 35%,#0004 44%,#000b 49%,#000 50%,#0006 52%,transparent 63%);
+  mask-size:300% 100%;mask-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(110deg,transparent 35%,#0004 44%,#000b 49%,#000 50%,#0006 52%,transparent 63%);
+  -webkit-mask-size:300% 100%;-webkit-mask-repeat:no-repeat
+}
+@media(max-width:760px){
+ .hero .hero-actions .btn{min-width:0}
+}
+@media (prefers-reduced-motion:reduce){
+ .hero .lens-glint,.hero .lens-arc,.hero .lens-wash{display:none}
+}
+.hero h1 .line > .glide-stack{display:grid}
+.hero .family-intro > [data-lines]{display:block}
+html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-off .hero .lens-wash{display:none}
+
+.hero .aperture,.hero .aperture-trail{
+ position:absolute;top:50%;left:50%;translate:-50% -50%;aspect-ratio:1;
+ border-radius:50%;pointer-events:none;opacity:0;z-index:3;
+ background:radial-gradient(closest-side,transparent 66%,#ffb9421a 77%,#ff9f1959 90%,#ffd173b3 95%,#fff9db 99%,white 100%);
+ border:2px solid #fffdf3;box-shadow:0 0 6px 2px #fffae9,0 0 19px 6px #ffae35,0 0 48px 10px #f3771c80,inset 0 0 14px #ffdd83
+}
+.hero .aperture:before,.hero .aperture:after{
+ content:"";position:absolute;inset:-4%;border:1.5px solid #ff963dc9;border-radius:50%;
+}
+.hero .aperture:after{inset:-7%;border:1px solid #fff4e1}
+.hero .aperture-trail{background:none;box-shadow:0 0 12px #ffe8af, inset 0 0 12px #ffd590;border:1px solid white}
+.hero .hero-orbit .lens-wash{background:radial-gradient(closest-side,#fffefb 9%,#ffdf9a 43%,#ffaf4366 69%,#ff943300 100%)}
+.hero .hero-orbit svg path[stroke="#c65b31"]{stroke:#ef6a25;stroke-width:2.6}
+.hero .hero-orbit svg circle[fill="#c65b31"]{fill:#ef6a25}
+@media(prefers-reduced-motion:reduce){.hero .aperture,.hero .aperture-trail{display:none}}
+.hero .rim{
+  position:absolute;inset:-3% -12%;pointer-events:none;z-index:3;
+  mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 100%);
+}
+@media(max-width:760px){
+ .hero .rim{inset:-2% -8%;mask-image:linear-gradient(transparent,black 15%,black 82%,transparent);-webkit-mask-image:linear-gradient(transparent,black 15%,black 82%,transparent)}
+}
+
 </style>
 <noscript><style>[data-rv],.hero .kicker,.hero .lede,.hero .hero-facts,.hero .hero-actions{opacity:1!important;transform:none!important;clip-path:none!important}.hero-product,.hero-product img{opacity:1!important;clip-path:none!important}.hero h1 .line>span{transform:none!important}
 
@@ -1020,11 +1118,11 @@ h2{word-spacing:.03em}
 </nav>
 <header class="site-head" id="top">
   <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="#top" aria-label="HITOPLUX home"><span class="mark"></span>HITOPLUX</a>
+    <a class="brand" href="#top" aria-label="HITOPLUX home"><img src="site/LOGO.png" alt="HITOPLUX" width="276" height="156"></a>
     <div class="nav-links">
       <a href="site/HITOPLUX_products.html">Products</a>
       <a href="#engineering">Engineering</a>
-      <a href="#company">Company</a>
+      <a href="site/HITOPLUX_company.html">Company</a>
       <a href="#applications">Applications</a>
       <a href="site/HITOPLUX_inquiry.html">Contact</a>
     </div>
@@ -1036,7 +1134,7 @@ h2{word-spacing:.03em}
 <div class="mobile-menu" aria-hidden="true" inert data-lenis-prevent>
   <a href="site/HITOPLUX_products.html">Products</a>
   <a href="#engineering">Engineering</a>
-  <a href="#company">Company</a>
+  <a href="site/HITOPLUX_company.html">Company</a>
   <a href="#applications">Applications</a>
   <a href="site/HITOPLUX_inquiry.html">Contact</a>
   <div class="mobile-note">HITOPLUX · Street lighting · OEM &amp; ODM</div>
@@ -1044,21 +1142,21 @@ h2{word-spacing:.03em}
 </div>
 
 <main>
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" aria-label="Featured lighting" aria-roledescription="carousel">
     <div class="hero-copy">
-      <p class="kicker">Street lighting &nbsp; / &nbsp; OEM &amp; ODM</p>
+      <p class="kicker"><span class="hero-type">Street lighting</span>&nbsp; / &nbsp; OEM &amp; ODM</p>
       <h1 id="hero-title">
         <span class="line"><span>Light for the</span></span>
-        <span class="line"><span>long road<span class="period">.</span></span></span>
+        <span class="line"><span><span class="hero-ending">long road</span><span class="period">.</span></span></span>
       </h1>
-      <p class="lede" data-lines>Street luminaires designed, tested and manufactured for the people who keep cities moving — from the optical platform to the finished fixture.</p>
+      <p class="lede"><span class="family-intro" aria-hidden="false"><span data-lines>Street luminaires designed, tested and manufactured for the people who keep cities moving — from the optical platform to the finished fixture.</span></span><span class="family-intro" aria-hidden="true"><span data-lines>From training grounds to stadiums, choose from seven beam patterns to reach the far side of the pitch or keep light away from the stands.</span></span><span class="family-intro" aria-hidden="true"><span data-lines>Choose from nine optics and adjust the mounting angle to direct light across car parks, courts and building façades.</span></span></p>
       <div class="hero-actions">
-        <a class="btn" href="#products">Explore street lighting <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a>
+        <a class="btn" href="site/HITOPLUX_street.html">Explore street lighting <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a>
         <a class="text-link" href="site/HITOPLUX_inquiry.html">Talk to engineering <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a>
       </div>
     </div>
-    <div class="hero-visual" role="group" aria-label="Street luminaire">
-      <div class="hero-orbit" aria-hidden="true"><svg viewBox="0 0 500 500" fill="none" width="100%" height="100%">
+    <div class="hero-visual" role="group" aria-label="Featured products">
+      <div class="hero-orbit" aria-hidden="true"><span class="lens-wash"></span><span class="lens-arc"></span><svg viewBox="0 0 500 500" fill="none" width="100%" height="100%">
         <circle cx="250" cy="250" r="242" stroke="currentColor" opacity=".32"/>
         <circle cx="250" cy="250" r="236" stroke="currentColor" opacity=".48" stroke-width="5" stroke-dasharray=".8 11.557"/>
         <circle cx="250" cy="250" r="189" stroke="currentColor" opacity=".24"/>
@@ -1067,10 +1165,23 @@ h2{word-spacing:.03em}
         <path d="M250 8A242 242 0 0 1 421.12 78.88" stroke="#c65b31" stroke-width="1.5"/>
         <circle cx="421.12" cy="78.88" r="4.5" fill="#c65b31"/>
       </svg></div>
-      <div class="hero-product-wrap"><div class="hero-product"><img src="site/sl01-assets/sl01-34-cut.png" fetchpriority="high" data-para="22" width="1356" height="456" alt="HITOPLUX HL-SL01 LED street light, three-quarter view"></div></div>
+      <div class="hero-product-wrap">
+        <a class="hero-slide current" href="site/HITOPLUX_street.html" aria-label="Explore street lighting, HL-SL01" aria-hidden="false" tabindex="0" draggable="false"
+           data-series="street" data-model="HL-SL01" data-category="Street lighting" data-ending="long road" data-cta="Explore street lighting" data-label="Street">
+          <div class="hero-product" data-para="22"><img src="site/sl01-assets/sl01-34-cut.png" width="1356" height="456" alt="HITOPLUX HL-SL01 LED street light, three-quarter view"></div>
+        </a>
+        <a class="hero-slide" href="site/HITOPLUX_sports.html" aria-label="Explore stadium lights, HL-SPL04" aria-hidden="true" tabindex="-1" draggable="false"
+           data-series="sports" data-model="HL-SPL04" data-category="Stadium lighting" data-ending="big game" data-cta="Explore stadium lights" data-label="Stadium">
+          <div class="hero-product"><img src="site/spl04-assets/1800-386.png" width="878" height="878" alt="HITOPLUX HL-SPL04 three-module LED stadium light"></div>
+        </a>
+        <a class="hero-slide" href="site/HITOPLUX_floods.html" aria-label="Explore floodlights, HL-FL01" aria-hidden="true" tabindex="-1" draggable="false"
+           data-series="floods" data-model="HL-FL01" data-category="Floodlighting" data-ending="whole site" data-cta="Explore floodlights" data-label="Floodlight">
+          <div class="hero-product"><img src="site/fl01-assets/fl01-l53.png" width="1002" height="1400" alt="HITOPLUX HL-FL01 LED floodlight with adjustable bracket"></div>
+        </a>
+      </div>
       <div class="hero-spec">
         <strong>HL-SL01</strong>
-        <span>Street series &nbsp; / &nbsp; IP66</span>
+        <span>Street series / IP66</span>
       </div>
     </div>
     <div class="hero-bottom">
@@ -1090,7 +1201,8 @@ h2{word-spacing:.03em}
           <p class="kicker" data-rv>What we do</p>
           <h2 data-rv="mask" data-lines style="--d:0">A luminaire is a promise: the&nbsp;road stays visible.</h2>
         </div>
-        <p class="lede" data-rv data-lines style="--d:.2">HITOPLUX designs and manufactures outdoor and industrial LED lighting for OEM and ODM partners. Our street lighting platform is engineered around the realities of the roadside — heat, dust, vibration, salt and light that has to hold its shape for years.</p>
+        <div><p class="lede" data-rv data-lines style="--d:.2">HITOPLUX designs and manufactures outdoor and industrial LED lighting for OEM and ODM partners. Our street lighting platform is engineered around the realities of the roadside — heat, dust, vibration, salt and light that has to hold its shape for years.</p>
+        <a class="text-link" style="margin-top:16px" href="site/HITOPLUX_company.html">About HITOPLUX <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="stats">
         <div class="stat" data-rv style="--d:0"><strong>20M+</strong><span>Luminaires manufactured and exported</span></div>
@@ -1105,11 +1217,11 @@ h2{word-spacing:.03em}
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker" data-rv>Outdoor Lighting</p>
+          <p class="kicker" data-rv>Product families</p>
           <h2 id="products-title" data-rv="mask" style="--d:0"><span class="line"><span>One platform.</span></span><span class="line"><span>Every condition.</span></span></h2>
         </div>
         <div class="side" data-rv style="--d:.15">
-          <p data-lines>Explore our outdoor range or browse all four lighting categories.</p>
+          <p data-lines>Explore featured lights or browse our full outdoor, industrial and indoor ranges.</p>
           <a class="text-link" href="site/HITOPLUX_products.html">Browse all products <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a>
         </div>
       </div>
@@ -1122,15 +1234,15 @@ h2{word-spacing:.03em}
           <div class="family-body">
             <div class="family-copy">
               <h3>Street lights</h3>
-              <p data-lines>Highway, urban and tunnel optics with a common thermal and electrical architecture — engineered to stay legible in heat, dust and long service.</p>
+              <p data-lines>Our street lights share a common thermal and electrical design, with different optics for highways and city streets.</p>
             </div>
-            <a class="family-link" href="site/HITOPLUX_SL01.html">Explore HL-SL01 <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a>
+            <a class="family-link" href="site/HITOPLUX_street.html">Explore street lights <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a>
           </div>
         </article>
 
         <article class="family" data-rv style="--d:1">
           <div class="family-tag">Outdoor</div><div class="family-num">02</div>
-          <div class="family-media"><img src="site/fl01-assets/fl01-l53.png" alt="HL-FL01 flood light" loading="lazy"></div>
+          <div class="family-media"><img src="site/fl01-assets/fl01-l53.png" alt="HL-FL01 flood light"></div>
           <div class="family-body"><h3>Floodlights</h3><a class="family-link" href="site/HITOPLUX_floods.html" aria-label="Explore floodlights"><span>Explore floodlights</span> <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
         </article>
 
@@ -1142,25 +1254,25 @@ h2{word-spacing:.03em}
 
         <article class="family" data-rv style="--d:3">
           <div class="family-tag">Public realm</div><div class="family-num">04</div>
-          <div class="family-media"><img src="site/gl02-assets/gl02-side.png" alt="HL-GL02" loading="lazy"></div>
+          <div class="family-media"><img src="site/gl01-assets/gl01-114.png" alt="HL-GL01 garden light" loading="lazy"></div>
           <div class="family-body"><h3>Garden lights</h3><a class="family-link" href="site/HITOPLUX_garden.html" aria-label="Explore garden lighting"><span>Enquire</span> <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
         </article>
 
-        <article class="family" data-rv style="--d:4">
-          <div class="family-tag">Infrastructure</div><div class="family-num">05</div>
-          <div class="family-media"></div>
-          <div class="family-body"><h3>Tunnel lights</h3><a class="family-link" href="site/HITOPLUX_inquiry.html?family=tunnel" aria-label="Enquire about tunnel lighting"><span>Enquire</span> <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
+        <article class="family family--parking" data-rv style="--d:4">
+          <div class="family-tag">Indoor</div><div class="family-num">05</div>
+          <div class="family-media"><img src="site/pl01-assets/piko.webp" alt="PIKO HL-PL01 LED parking light" loading="lazy"></div>
+          <div class="family-body"><h3>Parking lights</h3><a class="family-link" href="site/HITOPLUX_PL01.html" aria-label="Explore PIKO parking lights"><span>Explore parking lights</span> <svg class="arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7"/></svg></a></div>
         </article>
       </div>
     </div>
   </section>
 
   <section class="ribbon" aria-hidden="true">
-    <div class="ribbon-head"><span>Core platform · product families</span><span>Outdoor · Industrial · Indoor · Special</span></div>
+    <div class="ribbon-head"><span>Core platform · product families</span><span>Outdoor · Industrial · Indoor</span></div>
     <div class="ribbon-row">
       <div class="ribbon-track">
         <div class="ribbon-group">
-          <span class="ribbon-word">Floodlights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Street lights</span><i class="ribbon-sep"></i><span class="ribbon-word">Stadium lights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Tunnel lights</span><i class="ribbon-sep"></i><span class="ribbon-word">Garden lights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Highbays</span><i class="ribbon-sep"></i><span class="ribbon-word">Linear highbays</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Panel lights</span><i class="ribbon-sep"></i><span class="ribbon-word">Working lights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Elevator panel lights</span><i class="ribbon-sep"></i>
+          <span class="ribbon-word">Floodlights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Street lights</span><i class="ribbon-sep"></i><span class="ribbon-word">Stadium lights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Parking lights</span><i class="ribbon-sep"></i><span class="ribbon-word">Garden lights</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Highbays</span><i class="ribbon-sep"></i><span class="ribbon-word">Linear highbays</span><i class="ribbon-sep"></i><span class="ribbon-word hollow">Track lights</span><i class="ribbon-sep"></i>
         </div>
       </div>
     </div>
@@ -1285,9 +1397,9 @@ h2{word-spacing:.03em}
             <img src="home/bd00a1f075e73dcd.webp" data-para="36" alt="Street lighting on a road at night" loading="lazy">
             <div class="app-body"><div><div class="tag">Roads &amp; highways</div><h3>Highways and arterial roads</h3><p>Engineered for heat, dust, vibration and long, uninterrupted service.</p></div><span class="app-arrow">↗</span></div>
           </a>
-          <a class="app-card" href="site/HITOPLUX_inquiry.html" data-rv="card" style="--d:1">
-            <img src="home/a309622bc53034d7.webp" data-para="32" alt="Tunnel lighting at night" loading="lazy">
-            <div class="app-body"><div><div class="tag">Tunnels &amp; underpasses</div><h3>Continuous luminance</h3><p>Controlled glare and a smooth transition from daylight to tunnel.</p></div><span class="app-arrow">↗</span></div>
+          <a class="app-card" href="site/HITOPLUX_PL01.html" data-rv="card" style="--d:1">
+          <img src="site/pl01-assets/parking.jpg" data-para="32" alt="Wall-mounted lights in an indoor car park" loading="lazy">
+            <div class="app-body"><div><div class="tag">Indoor car parks</div><h3>Parking bays and walkways</h3><p>PIKO mounts on the wall to preserve headroom in parking garages.</p></div><span class="app-arrow">↗</span></div>
           </a>
           <a class="app-card" href="site/HITOPLUX_inquiry.html" data-rv="card" style="--d:2">
             <img src="home/710abe70de288cc4.webp" data-para="36" alt="Sports field lighting at night" loading="lazy">
@@ -1330,7 +1442,7 @@ h2{word-spacing:.03em}
   <div class="wrap">
     <div class="footer-top" data-line="bottom">
       <div class="footer-brand">
-        <a class="brand" href="#top"><span class="mark"></span>HITOPLUX</a>
+        <a class="brand" href="#top" aria-label="HITOPLUX home"><img src="site/LOGO.png" alt="HITOPLUX" width="276" height="156"></a>
         <p>Street lighting and outdoor LED luminaires, designed and manufactured for OEM and ODM partners.</p>
       </div>
       <div class="footer-col">
@@ -1339,11 +1451,10 @@ h2{word-spacing:.03em}
         <a href="site/HITOPLUX_products.html?group=outdoor">Outdoor Lighting</a>
         <a href="site/HITOPLUX_products.html?group=industrial">Industrial Lighting</a>
         <a href="site/HITOPLUX_products.html?group=indoor">Indoor Lighting</a>
-        <a href="site/HITOPLUX_products.html?group=special">Special Lighting</a>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="#company">About HITOPLUX</a>
+        <a href="site/HITOPLUX_company.html">About HITOPLUX</a>
         <a href="#engineering">Engineering</a>
         <a href="#footprint">Global footprint</a>
         <a href="#applications">Applications</a>
@@ -1940,6 +2051,214 @@ h2{word-spacing:.03em}
   } else boot();
 })();
 
+
+
+</script>
+<script>
+(() => {
+  const hero = document.querySelector('.hero');
+  const view = hero.querySelector('.hero-visual');
+  const slides = Array.from(view.querySelectorAll('.hero-slide'));
+  const descriptions = Array.from(hero.querySelectorAll('.family-intro'));
+  const cta = hero.querySelector('.hero-actions .btn');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const period = 5000;
+  let active = 0, timer, inView = true, touch = null;
+  let effects = [];
+  const calm = () => document.documentElement.classList.contains('motion-off');
+  const stop = () => clearTimeout(timer);
+  function schedule(){
+    stop();
+    if(!inView || document.hidden || touch || hero.querySelector('a:focus-visible')) return;
+    timer=setTimeout(()=>select((active+1)%slides.length,1),period);
+  }
+  const orbit = view.querySelector('.hero-orbit svg');
+  const wash = view.querySelector('.lens-wash');
+  const arc = view.querySelector('.lens-arc');
+  const caption = view.querySelector('.hero-spec');
+  const heading = hero.querySelector('h1 .line:last-child > span');
+  const kicker = hero.querySelector('.hero .kicker');
+  const slot = () => document.createElement('span');
+  const label = slot(), action = slot();
+  kicker.replaceChildren(label);
+  cta.firstChild.replaceWith(action);
+  const stacks = [label,heading,action,caption];
+  stacks.forEach(el => el.classList.add('glide-stack'));
+  const glints = slides.map((slide,i) => {
+    const data=slide.dataset;
+    const category=slot(), ending=slot(), dot=slot(), button=slot(), spec=slot();
+    category.textContent=data.category+'  /  OEM & ODM';
+    ending.textContent=data.ending;
+    dot.className='period'; dot.textContent='.'; ending.append(dot);
+    button.textContent=data.cta;
+    const model=document.createElement('strong'), family=slot();
+    model.textContent=data.model; family.textContent=data.label+' series  /  IP66';
+    spec.append(model,family);
+    [category,ending,button,spec].forEach((el,j)=>{
+      el.setAttribute('aria-hidden',String(i!==0));
+      if(i===0)stacks[j].replaceChildren(el);
+      else stacks[j].append(el);
+    });
+    const img=slide.querySelector('img');
+    const copy=img.cloneNode(false);
+    copy.className='lens-glint';copy.alt='';copy.setAttribute('aria-hidden','true');
+    copy.removeAttribute('data-para');
+    img.after(copy);
+    if (img.decode) img.decode().catch(()=>{});
+    return copy;
+  });
+  const easeIn='cubic-bezier(.38,0,.68,.51)';
+  const easeOut='cubic-bezier(.17,.74,.21,1)';
+  const smooth='cubic-bezier(.45,0,.18,1)';
+  const wrap=view.querySelector('.hero-product-wrap');
+  const rim=slot();rim.className='rim';wrap.append(rim);
+  for(const name of ['aperture','aperture-trail']){
+    const el=slot();el.className=name;el.setAttribute('aria-hidden','true');rim.append(el);
+  }
+  let angle=0;
+  function play(el,frames,duration,delay=0,easing=smooth){
+    const effect=el.animate(frames,{duration,delay,easing,fill:'backwards'});
+    effects.push(effect);
+  }
+  function changeText(prev,next,delay,rise,dir){
+    play(prev,[
+      {visibility:'visible',opacity:1,transform:'translateY(0)'},
+      {visibility:'visible',opacity:0,transform:'translateY('+(-dir*rise)+'em)'}
+    ],340,delay,easeIn);
+    play(next,[
+      {opacity:0,transform:'translateY('+(dir*rise*1.32)+'em)'},
+      {opacity:1,transform:'translateY(0)'}
+    ],685,delay+300,easeOut);
+  }
+  function select(index,direction){
+    if(index===active){schedule();return;}
+    const prev=active, old=slides[prev], next=slides[index];
+    const dir=direction || (index>prev?1:-1);
+    const moving=!reduce.matches && !calm() && !!next.animate;
+    const oldAngle=angle;
+    angle+=120*dir;
+    effects.forEach(a=>a.cancel());
+    effects=[];
+    active=index;
+    const groups=stacks.map(el=>Array.from(el.children)).concat([descriptions]);
+    slides.forEach((slide,i)=>{
+      const show=i===index;
+      slide.classList.toggle('current',show);
+      slide.setAttribute('aria-hidden',String(!show));
+      slide.tabIndex=show?0:-1;
+      groups.forEach(items=>items[i].setAttribute('aria-hidden',String(!show)));
+    });
+    cta.href=next.getAttribute('href');
+    orbit.style.transform='rotate('+angle+'deg)';
+
+
+    if(moving){
+      const radius = Math.ceil(Math.hypot(view.offsetWidth,view.offsetHeight)*.57);
+      const duration=1660, curve='cubic-bezier(.52,.04,.26,1)';
+      const circle=r=>'circle('+r+'px at 50% 50%)';
+      const aperture = view.querySelector('.aperture');
+      const halo = view.querySelector('.aperture-trail');
+      const ringSize=2*radius+'px';
+      aperture.style.width=halo.style.width=ringSize;
+      // One curve drives both the aperture and the edges of the photographs.
+      const edge=inner=>'polygon(evenodd, -55% -55%,155% -55%,155% 155%,-55% 155%,-55% -55%, '+inner+')';
+      play(old,[
+        {visibility:'visible',opacity:1,filter:'blur(0)'},
+        {visibility:'visible',opacity:.9,filter:'blur(.5px)',offset:.36},
+        {visibility:'visible',opacity:0,filter:'blur(6px)'}
+      ],duration,0,curve);
+      // Hide the old silhouette even through the transparent area of the new image.
+      const hole=r=>Array.from({length:81},(_,i)=>{
+        const a=i*Math.PI/40;
+        return 'calc(50% + '+(r*Math.cos(a)).toFixed(2)+'px) calc(50% + '+(r*Math.sin(a)).toFixed(2)+'px)';
+      }).join(',');
+      play(old,[{clipPath:edge(hole(0))},{clipPath:edge(hole(radius))}],duration,0,curve);
+      play(next,[{clipPath:circle(0)},{clipPath:circle(radius)}],duration,0,curve);
+      const move=(slide,from,to,ms)=>play(slide.querySelector('.hero-product'),[
+        {scale:String(from),rotate:(dir*(from>1?9:-8))+'deg'},
+        {scale:String(to),rotate:'0deg'}
+      ],ms,0,'cubic-bezier(.29,0,.16,1)');
+      move(next,1.46,1,1710);
+      play(old.querySelector('.hero-product'),[{scale:'1',rotate:'0deg'},{scale:'.78',rotate:(dir*-9)+'deg'}],1180,0,'ease-in-out');
+      [aperture,halo].forEach((el,i)=>{
+        play(el,[{transform:'scale(.001)'},{transform:'scale(1)'}],duration,i*115,curve);
+        play(el,[{opacity:0},{opacity:i?.64:1,offset:.28},{opacity:i?.4:.97,offset:.48},{opacity:0,offset:.82},{opacity:0}],duration,i*115,'linear');
+      });
+      play(orbit,[{transform:'rotate('+oldAngle+'deg)'},{transform:'rotate('+(oldAngle+dir*65)+'deg) scale(.84)',offset:.43},{transform:'rotate('+angle+'deg)'}],1750);
+      play(wash,[{opacity:0,transform:'scale(.44)'},{opacity:1,transform:'scale(.95)',offset:.38},{opacity:0,transform:'scale(1.2)'}],1700,0,'ease-in-out');
+      play(arc,[{opacity:0,transform:'rotate('+(oldAngle-100*dir)+'deg)'},{opacity:1,offset:.35},{opacity:.85,offset:.62},{opacity:0,transform:'rotate('+(angle+94*dir)+'deg)'}],1690);
+      if(CSS.supports('mask-image','linear-gradient(black, transparent)')){
+        const pos=x=>(dir===1?x:100-x)+'% 50%';
+        play(glints[index],[{opacity:0,maskPosition:pos(100)},{opacity:.96,maskPosition:pos(61),offset:.39},{opacity:.84,maskPosition:pos(38),offset:.62},{opacity:0,maskPosition:pos(0)}],1230,610,'ease-in-out');
+      }
+      const timing=[[140,.62],[200,.24],[330,.45],[260,.57],[270,.66]];
+      groups.forEach((items,j)=>changeText(items[prev],items[index],...timing[j],dir));
+    }else if(next.animate && !calm()){
+      const dissolve=(a,b)=>{
+        play(a,[{visibility:'visible',opacity:1},{visibility:'visible',opacity:0}],750,0,'ease-in-out');
+        play(b,[{opacity:0},{opacity:1}],750,0,'ease-in-out');
+      };
+      dissolve(old,next);
+      groups.forEach(items=>dissolve(items[prev],items[index]));
+    }
+    schedule();
+  }
+
+
+
+  view.addEventListener('keydown',e=>{
+    if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
+    e.preventDefault();
+    const dir=e.key==='ArrowRight'?1:-1;
+    select((active+dir+slides.length)%slides.length,dir);
+    slides[active].focus({preventScroll:true});
+  });
+  let suppressClick=0;
+  view.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button') || !e.isPrimary || e.button!==0)return;
+    stop();
+    suppressClick=0;
+    touch={x:e.clientX,y:e.clientY,id:e.pointerId,
+      link:e.target.closest('.hero-slide'),start:performance.now()};
+  });
+  view.addEventListener('dragstart',e=>e.preventDefault());
+  function release(e){
+    if(!touch || touch.id!==e.pointerId)return;
+    const dx=e.clientX-touch.x,dy=e.clientY-touch.y;
+    const {link,start}=touch;
+    touch=null;
+    if(e.type==='pointerup' && Math.abs(dx)>40 && Math.abs(dx)>1.3*Math.abs(dy)){
+      suppressClick=performance.now()+400;
+      const dir=dx<0?1:-1;
+      select((active+dir+slides.length)%slides.length,dir);
+    } else {
+      schedule();
+      // A mobile browser may omit the synthetic click following a swipe.
+      if(e.pointerType==='touch' && e.type==='pointerup' && link===slides[active] &&
+         Math.hypot(dx,dy)<10 && performance.now()-start<500){
+        const restore=setTimeout(()=>{
+          link.removeEventListener('click',cancel);
+          if(!document.hidden && link===slides[active]) link.click();
+        },150);
+        function cancel(){clearTimeout(restore)}
+        link.addEventListener('click',cancel,{once:true});
+      }
+    }
+  }
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  view.addEventListener('click',e=>{
+    if(e.target.closest('.hero-slide') && e.detail && performance.now()<suppressClick)e.preventDefault();
+  },true);
+  hero.addEventListener('focusin',schedule);
+  hero.addEventListener('focusout',()=>queueMicrotask(schedule));
+  document.addEventListener('visibilitychange',schedule);
+  window.addEventListener('pageshow',schedule);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;schedule();}).observe(view);
+  }
+  schedule();
+})();
 
 
 </script>

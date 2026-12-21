@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products — HITOPLUX</title><meta name="description" content="Browse HITOPLUX outdoor, industrial, indoor and special lighting. Find a product by category or model number."><meta name="theme-color" content="#201f1c">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Products — HITOPLUX</title><meta name="description" content="Browse HITOPLUX outdoor, industrial and indoor lighting. Find a product by category or model number."><meta name="theme-color" content="#201f1c">
 <link rel="stylesheet" href="lighting.css">
 <link rel="stylesheet" href="catalog.css">
 <script defer src="catalog.js"></script>
@@ -8,11 +8,11 @@
 <body class="directory products">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><i></i>HITOPLUX</a>
+    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><img src="LOGO.png" alt="HITOPLUX" width="276" height="156"></a>
     <nav aria-label="Main navigation" id="links">
       <a href="HITOPLUX_products.html" aria-current="page">Products</a>
       <a href="../index.html#engineering">Engineering</a>
-      <a href="../index.html#company">Company</a>
+      <a href="HITOPLUX_company.html">Company</a>
       <a href="../index.html#applications">Applications</a>
       <a href="HITOPLUX_inquiry.html">Contact</a>
     </nav>
@@ -32,16 +32,16 @@
           <input type="search" aria-label="Search products or models" id="search" placeholder="Search products or models" autocomplete="off">
         </div>
       </div>
-      <label class="mobile-filter">Category<span class="selector"><select id="group-picker"><option value="all">All products</option><option value="outdoor">Outdoor Lighting</option><option value="industrial">Industrial Lighting</option><option value="indoor">Indoor Lighting</option><option value="special">Special Lighting</option></select></span></label>
+      <label class="mobile-filter">Category<span class="selector"><select id="group-picker"><option value="all">All products</option><option value="outdoor">Outdoor Lighting</option><option value="industrial">Industrial Lighting</option><option value="indoor">Indoor Lighting</option></select></span></label>
       <div class="filters" role="group" aria-label="Filter product categories" data-rv>
-        <button data-filter="all" aria-pressed="true">All products</button><button data-filter="outdoor" aria-pressed="false">Outdoor Lighting</button><button data-filter="industrial" aria-pressed="false">Industrial Lighting</button><button data-filter="indoor" aria-pressed="false">Indoor Lighting</button><button data-filter="special" aria-pressed="false">Special Lighting</button>
+        <button data-filter="all" aria-pressed="true">All products</button><button data-filter="outdoor" aria-pressed="false">Outdoor Lighting</button><button data-filter="industrial" aria-pressed="false">Industrial Lighting</button><button data-filter="indoor" aria-pressed="false">Indoor Lighting</button>
       </div>
     </div>
   </section>
   <div class="wrap results">
     <output id="summary" aria-live="polite"></output>
     <div id="sections">
-      <section class="category" id="outdoor" aria-labelledby="outdoor-name" style="--size:5">
+      <section class="category" id="outdoor" aria-labelledby="outdoor-name">
         <div class="group-head" data-rv><span aria-hidden="true">01</span><h2 id="outdoor-name">Outdoor Lighting</h2></div>
         <div class="product-list">
           <a class="product" data-kind="flood" data-models="HL-FL01" href="HITOPLUX_floods.html" data-rv style="--d:0">
@@ -56,22 +56,18 @@
             <div class="picture"><img src="spl04-assets/1800-386.png" alt="HL-SPL04"></div>
             <div class="product-info"><h3>Stadium lights</h3><span>4 models <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
-          <a class="product" data-kind="tunnel" data-models="" href="HITOPLUX_inquiry.html?family=tunnel" data-rv style="--d:3">
-            <div class="picture"></div>
-            <div class="product-info"><h3>Tunnel lights</h3><span>Enquire <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-          </a>
-          <a class="product" data-kind="garden" data-models="HL-GL01 HL-GL02 HL-GL03" href="HITOPLUX_garden.html" data-rv style="--d:4">
-            <div class="picture"><img src="gl02-assets/gl02-side.png" alt="HL-GL02"></div>
+          <a class="product" data-kind="garden" data-models="HL-GL01 HL-GL02 HL-GL03" href="HITOPLUX_garden.html" data-rv style="--d:3">
+            <div class="picture"><img src="gl01-assets/gl01-114.png" alt="HL-GL01 garden light"></div>
             <div class="product-info"><h3>Garden lights</h3><span>3 models <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
         </div>
       </section>
-      <section class="category" id="industrial" aria-labelledby="industrial-name" style="--size:2">
+      <section class="category" id="industrial" aria-labelledby="industrial-name">
         <div class="group-head" data-rv><span aria-hidden="true">02</span><h2 id="industrial-name">Industrial Lighting</h2></div>
         <div class="product-list">
-          <a class="product" data-kind="highbays" data-models="" href="HITOPLUX_inquiry.html?family=highbays" data-rv style="--d:0">
-            <div class="picture"></div>
-            <div class="product-info"><h3>Highbays</h3><span>Enquire <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+          <a class="product" data-kind="highbays" data-models="HL-LHB02 high-temperature 125W" href="HITOPLUX_LHB02.html" data-rv style="--d:0">
+            <div class="picture"><img src="lhb02-assets/angle.webp" alt="HL-LHB02 high-temperature LED high bay"></div>
+            <div class="product-info"><h3>Highbays</h3><span>HL-LHB02 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
           <a class="product" data-kind="linear-highbays" data-models="HL-LHB01" href="HITOPLUX_highbays.html" data-rv style="--d:1">
             <div class="picture"><img src="lhb01-assets/lhb-tq.png" alt="HL-LHB01"></div>
@@ -79,25 +75,16 @@
           </a>
         </div>
       </section>
-      <section class="category" id="indoor" aria-labelledby="indoor-name" style="--size:1">
+      <section class="category" id="indoor" aria-labelledby="indoor-name">
         <div class="group-head" data-rv><span aria-hidden="true">03</span><h2 id="indoor-name">Indoor Lighting</h2></div>
         <div class="product-list">
-          <a class="product" data-kind="panels" data-models="" href="HITOPLUX_inquiry.html?family=panels" data-rv style="--d:0">
-            <div class="picture"></div>
-            <div class="product-info"><h3>Panel lights</h3><span>Enquire <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+          <a class="product" data-kind="parking" data-models="HL-PL01 PIKO parking garage car park 20W 25W 30W 35W 40W" href="HITOPLUX_PL01.html" data-rv style="--d:0">
+            <div class="picture"><img src="pl01-assets/piko.webp" alt="PIKO HL-PL01 LED parking light"></div>
+            <div class="product-info"><h3>Parking lights</h3><span>HL-PL01 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
-        </div>
-      </section>
-      <section class="category" id="special" aria-labelledby="special-name" style="--size:2">
-        <div class="group-head" data-rv><span aria-hidden="true">04</span><h2 id="special-name">Special Lighting</h2></div>
-        <div class="product-list">
-          <a class="product" data-kind="working" data-models="" href="HITOPLUX_inquiry.html?family=working" data-rv style="--d:0">
-            <div class="picture"></div>
-            <div class="product-info"><h3>Working lights</h3><span>Enquire <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
-          </a>
-          <a class="product" data-kind="elevator" data-models="" href="HITOPLUX_inquiry.html?family=elevator" data-rv style="--d:1">
-            <div class="picture"></div>
-            <div class="product-info"><h3>Elevator panel lights</h3><span>Enquire <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+          <a class="product" data-kind="track" data-models="HL-PL02 SITO LED track spotlight retail 40W 3000K" href="HITOPLUX_PL02.html" data-rv style="--d:1">
+            <div class="picture"><img src="pl02-assets/sito.webp" alt="SITO HL-PL02 LED track light"></div>
+            <div class="product-info"><h3>Track lights</h3><span>HL-PL02 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L16 4M5 4H16V15" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
           </a>
         </div>
       </section>

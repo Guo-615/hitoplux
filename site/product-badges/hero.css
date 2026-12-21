@@ -1,0 +1,72 @@
+.product-marks {
+  order: 2;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 600px;
+  margin: 24px 0 26px;
+}
+.detail .hero .hero-badges {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px 6px;
+  width: 100%;
+  max-width: 534px;
+  margin: 0;
+}
+.detail .hero .hero-badges[data-count="7"] {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 600px;
+}
+.detail .hero .hero-badges figure {
+  grid-column: auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.detail .hero .hero-badges img {
+  display: block;
+  width: clamp(44px, 10cqi, 56px);
+  height: clamp(44px, 10cqi, 56px);
+  margin: 0 auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.detail .hero .hero-badges figcaption {
+  margin-top: 7px;
+  font-size: .78rem;
+  line-height: 1.32;
+  text-wrap: balance;
+}
+@container (max-width: 417px) {
+  .detail .hero .hero-badges {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 490px) {
+  .detail .hero .hero-badges[data-count="7"] {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  .detail .hero .hero-badges[data-count="7"] figure {
+    grid-column: span 2;
+  }
+  .detail .hero .hero-badges[data-count="7"] figure:nth-child(5) {
+    grid-column: 2 / span 2;
+  }
+}
+.product-applications .wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+  padding: 32px 0;
+}
+.product-applications .apps {
+  max-width: none;
+  justify-content: flex-start;
+}
+@media (max-width: 760px) {
+  .product-marks { margin: 20px 0 24px; }
+  .product-applications .wrap { padding: 24px 0; }
+}

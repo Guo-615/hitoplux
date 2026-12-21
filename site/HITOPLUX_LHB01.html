@@ -9,15 +9,19 @@
 <link rel="stylesheet" href="lighting.css">
 <script defer src="lighting.js"></script>
 <noscript><style>[data-rv],[data-rv] .line>span{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="product-badges/hero.css">
+<link rel="stylesheet" href="datasheet.css">
+<script defer src="datasheet.js"></script>
+<noscript><style>[data-sheet]{display:none}</style></noscript>
 </head>
 <body class="detail lhb01">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><i></i>HITOPLUX</a>
+    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><img src="LOGO.png" alt="HITOPLUX" width="276" height="156"></a>
     <nav aria-label="Main navigation" id="links">
       <a href="HITOPLUX_products.html" aria-current="page">Products</a>
       <a href="../index.html#engineering">Engineering</a>
-      <a href="../index.html#company">Company</a>
+      <a href="HITOPLUX_company.html">Company</a>
       <a href="../index.html#applications">Applications</a>
       <a href="HITOPLUX_inquiry.html">Contact</a>
     </nav>
@@ -34,9 +38,18 @@
         <h1 data-rv="mask" style="--d:.04"><span class="line"><span>HL-LHB01</span></span></h1>
         <p class="sub" data-rv style="--d:.14">LED linear highbay &middot; 80&ndash;300&nbsp;W &middot; 170&nbsp;lm/W</p>
         <p class="desc" data-rv style="--d:.2">A slim die-cast body hangs from chains above warehouse aisles, workshops and cold stores. All six power options share the same lens frame, driver bay and spare parts.</p>
-        <ul class="keys" data-rv style="--d:.26"><li>170 lm/W</li><li>IP65 &middot; IK08</li><li>5-year warranty</li><li>50,000 h lifetime</li></ul>
+        <div class="product-marks" data-rv style="--d:.26">
+          <div class="badges hero-badges" data-count="6" role="group" aria-label="Certifications, warranty and performance">
+            <figure><img src="product-badges/enec.png" alt="ENEC"><figcaption>ENEC</figcaption></figure>
+            <figure><img src="product-badges/cb.png" alt="CB"><figcaption>CB</figcaption></figure>
+            <figure><img src="warranty-5-year.png" alt="5-year warranty"><figcaption>5-year warranty</figcaption></figure>
+            <figure><img src="product-badges/ip65.png" alt="IP65"><figcaption>IP65</figcaption></figure>
+            <figure><img src="product-badges/ik08.png" alt="IK08"><figcaption>IK08</figcaption></figure>
+            <figure><img src="product-badges/170lm.png" alt="170 lm/W"><figcaption>170 lm/W</figcaption></figure>
+          </div>
+        </div>
         <div class="actions" data-rv style="--d:.32">
-          <a class="btn" href="lhb01-assets/LHB01-TDS.pdf" download>Download datasheet <span aria-hidden="true">&darr;</span></a>
+          <button class="btn" type="button" data-sheet="LHB01" data-size="3.9" aria-haspopup="dialog">Download datasheet <span aria-hidden="true">&darr;</span></button>
           <a class="link" data-quote="linear-highbays" href="HITOPLUX_inquiry.html?family=linear-highbays">Enquire</a>
         </div>
       </div>
@@ -159,17 +172,10 @@
     </div>
   </section>
 
-  <section class="certs">
-    <div class="wrap certs-grid">
-      <div class="badges" data-rv style="--d:0">
-        <figure><img src="lhb01-assets/badge-enec.webp" alt="ENEC"><figcaption>ENEC</figcaption></figure>
-        <figure><img src="lhb01-assets/badge-cb.webp" alt="CB"><figcaption>CB</figcaption></figure>
-        <figure><img src="warranty-5-year.png" alt="5-year warranty" width="188" height="185"><figcaption>5-year warranty</figcaption></figure>
-        <figure><img src="lhb01-assets/badge-ip65.webp" alt="IP65"><figcaption>IP65</figcaption></figure>
-        <figure><img src="lhb01-assets/badge-ik08.webp" alt="IK08"><figcaption>IK08</figcaption></figure>
-        <figure><img src="lhb01-assets/badge-170lm.webp" alt="170 lm/W"><figcaption>170 lm/W</figcaption></figure>
-      </div>
-      <p class="apps" data-rv style="--d:1"><span>Warehouse</span><span>Factory</span><span>Sports hall</span><span>Retail</span><span>Car park</span><span>Gallery</span></p>
+  <section class="product-applications" aria-label="Applications">
+    <div class="wrap" data-rv>
+      <h2 class="kicker">Applications</h2>
+      <p class="apps"><span>Warehouse</span><span>Factory</span><span>Sports hall</span><span>Retail</span><span>Car park</span><span>Gallery</span></p>
     </div>
   </section>
 
@@ -180,7 +186,7 @@
       <p data-rv style="--d:.16">Send the aisle, the mounting height and the target lux. We will come back with a photometric layout, a beam-angle choice and the right LHB01 wattage.</p>
       <div class="cta-actions" data-rv style="--d:.24">
         <a class="btn" href="mailto:sales@hitoplux.com">sales@hitoplux.com</a>
-        <a class="link" href="lhb01-assets/LHB01-TDS.pdf" download>Download full TDS (PDF)</a>
+        <button class="link" type="button" data-sheet="LHB01" data-size="3.9" aria-haspopup="dialog">Download full TDS (PDF)</button>
       </div>
     </div>
   </section>

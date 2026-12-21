@@ -1,0 +1,33 @@
+html:has(.sheet-dialog[open]){overflow:hidden}
+.sheet-dialog{--gap:clamp(20px,5vw,34px);margin:auto;width:min(calc(100% - 24px),478px);max-height:94dvh;border:0;border-radius:20px;background:var(--paper-2);color:var(--ink);box-shadow:0 24px 96px #1814103d;overscroll-behavior:contain}
+.sheet-dialog::backdrop{background:#1c1915a6;backdrop-filter:blur(5px)}
+.sheet-dialog [hidden]{display:none}
+.sheet-dialog header{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--paper);padding:24px var(--gap) 20px;border-bottom:1px solid var(--line)}
+.sheet-dialog header img{width:33%;height:94px;object-fit:contain;mix-blend-mode:multiply;margin-right:16px}
+.sheet-dialog .kicker{font-size:10px;gap:8px;white-space:nowrap}
+.sheet-dialog .kicker:before{width:20px}
+.sheet-dialog h2{font-size:clamp(28px,7vw,36px);margin:7px 0 4px}
+.sheet-file{font-size:13px;color:var(--muted);font-weight:500}
+.sheet-close{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--paper-2);z-index:1}
+.sheet-close:hover{background:white;color:var(--accent)}
+.sheet-dialog form,.sheet-done{padding:20px var(--gap) 28px}
+.sheet-intro,.sheet-done p{font-size:15px;line-height:1.45;margin-bottom:16px}
+.sheet-dialog label{display:block;font-size:13px;font-weight:600;line-height:1.4;margin-bottom:12px}
+.sheet-dialog label span{font-weight:400;color:var(--muted)}
+.sheet-dialog input{display:block;width:100%;margin-top:5px;font-size:16px;font-weight:400;border:1px solid #cdc6ba;border-radius:8px;background:#fffefa;padding:9px 12px;line-height:1.4}
+.sheet-dialog input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sheet-privacy,.sheet-error{font-size:12px;line-height:1.5;color:var(--muted);margin:14px 0 18px}
+.sheet-privacy a{text-decoration:underline;text-underline-offset:2px}
+.sheet-error{color:#962e0a;font-size:14px}
+.sheet-dialog .btn{width:100%;justify-content:space-between;min-height:50px;background:var(--ink);color:var(--cream)}
+.sheet-dialog .btn:hover{background:var(--accent)}
+.sheet-dialog .btn:disabled{opacity:.65;cursor:progress}
+.sheet-done h3{margin-bottom:8px}
+@media(max-height:740px){
+ .sheet-dialog header{padding-block:14px}
+ .sheet-dialog header img{height:72px}
+ .sheet-dialog form{padding-block:14px}
+ .sheet-dialog label{margin-bottom:9px}
+ .sheet-dialog input{padding-block:7px}
+ .sheet-privacy,.sheet-intro{margin:8px 0 10px}
+}

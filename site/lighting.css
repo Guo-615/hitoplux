@@ -50,7 +50,7 @@ h1 em{font-style:normal;color:var(--flare)}
 .top.scrolled{box-shadow:0 9px 24px #18151012}
 .top-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--nav)}
 .brand{display:inline-flex;align-items:center;gap:12px;font-weight:800;font-size:1.55rem;letter-spacing:-.048em;line-height:1;justify-self:start}
-.brand i{width:11px;height:11px;background:#ed7136;transform:rotate(45deg)}
+.top .brand img{height:clamp(48px,calc(var(--nav) - 16px),64px);width:auto}
 .top nav{display:flex;gap:clamp(20px,2.6vw,42px);color:#e2dfd9;font-size:.9375rem;letter-spacing:-.012em}
 .top nav a{position:relative;padding:10px 0}
 .top nav a:after{content:"";position:absolute;inset:auto 0 4px;height:1px;background:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}

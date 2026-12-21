@@ -13,8 +13,7 @@
     picker.value = selected;
     const searching = terms.length > 0;
     filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === selected)));
-    list.classList.toggle('limited', selected !== 'all' || searching);
-    let total = 0;
+    let total = 0, shownGroups = 0;
     for (const group of groups) {
       let visible = 0, final;
       const matchesGroup = selected === 'all' || selected === group.id;
@@ -28,11 +27,13 @@
       }
       if(final)final.classList.add('final');
       group.classList.toggle('odd',visible%2===1);
-      group.hidden = !visible;
+      // Keep category-only rows in the directory, but never count them as search hits.
+      group.hidden = !matchesGroup || (searching && !visible);
+      if (!group.hidden) shownGroups++;
       total += visible;
     }
     summary.textContent = searching ? total+' '+(total===1?'result':'results') : '';
-    message.hidden = total!==0;
+    message.hidden = shownGroups > 0;
   }
   function sync() {
     const url = new URL(location.href);

@@ -16,11 +16,12 @@
   matchMedia('(max-width:960px)').addEventListener('change',()=>toggle(false));
   const quote = q('[data-quote]');
   const form = q('#inq-form');
-  const familyNames = {"flood": "Floodlights", "street": "Street lights", "sports": "Stadium lights", "tunnel": "Tunnel lights", "garden": "Garden lights", "highbays": "Highbays", "linear-highbays": "Linear highbays", "panels": "Panel lights", "working": "Working lights", "elevator": "Elevator panel lights"};
+  const familyNames = {"track": "Track lights", "parking": "Parking lights", "flood": "Floodlights", "street": "Street lights", "sports": "Stadium lights", "garden": "Garden lights", "highbays": "Highbays", "linear-highbays": "Linear highbays", "panels": "Panel lights"};
   if (quote) {
     function updateChoice() {
       const sku = q('#model').textContent.trim();
-      quote.href = 'HITOPLUX_inquiry.html?' + new URLSearchParams({family:quote.dataset.quote,model:sku});
+      const angle = q('#chips .on[data-angle]')?.dataset.angle;
+      quote.href = 'HITOPLUX_inquiry.html?' + new URLSearchParams({family:quote.dataset.quote,model:sku,...(angle ? {beam:angle} : {})});
       for (const btn of document.querySelectorAll('.thumbs button,.watt-chips button')) {
         btn.setAttribute('aria-pressed',String(btn.classList.contains('on')));
       }
@@ -89,6 +90,26 @@
     const family=familyNames[param.get('family')];
     if(typeof family==='string' && !form.elements.family.value) form.elements.family.value=family;
     const sku=param.get('model');
+    if(param.get('family')==='parking' && /^HL-PL01-(20|25|30|35|40)XXX$/.test(sku) && !form.elements.model.value){
+      const cct=param.get('cct'),optic=param.get('optic');
+      const parts=[sku,sku.slice(8,10)+' W'];
+      if(['3000','4000','5700'].includes(cct)) parts.push(cct+' K');
+      if(['T5','110'].includes(optic)) parts.push(optic==='T5'?'T5':'110°');
+      form.elements.model.value=parts.join(' · ');
+      if(!form.elements.app.value) form.elements.app.value='Car park';
+      form.elements.details.placeholder='Mounting height, parking bay layout, target illuminance and project timeline…';
+    }
+    if(param.get('family')==='track' && sku==='HL-PL02-40XXX' && !form.elements.model.value){
+      const beam=param.get('beam');
+      form.elements.model.value=sku+' · 40 W · 3000 K'+(['15','24','38','60'].includes(beam)?' · '+beam+'°':'');
+      if(!form.elements.app.value) form.elements.app.value='Retail / showroom';
+      form.elements.details.placeholder='Track height, distance to display, target illuminance and project timeline…';
+    }
+    if(sku==='HL-LHB02-125XXX' && !form.elements.model.value){
+      const beam=param.get('beam');
+      form.elements.model.value=sku+' · 125 W'+(['60','90'].includes(beam)?' · '+beam+'°':'');
+      form.elements.details.placeholder='Mounting height, ceiling temperature, target lux and layout…';
+    }
     if(/^HL-(?:FL01|LHB01|GL01|SL01|SL02|SL04|GL02|GL03|SPL01|SPL02|SPL03|SPL04)-[0-9]{2,4}$/.test(sku) && !form.elements.model.value) form.elements.model.value=sku;
   }
 })();

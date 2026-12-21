@@ -2,15 +2,19 @@
 <link rel="stylesheet" href="lighting.css">
 <script defer src="lighting.js"></script>
 <noscript><style>[data-rv],[data-rv] .line>span{opacity:1!important;transform:none!important}</style></noscript>
+<link rel="stylesheet" href="product-badges/hero.css">
+<link rel="stylesheet" href="datasheet.css">
+<script defer src="datasheet.js"></script>
+<noscript><style>[data-sheet]{display:none}</style></noscript>
 </head>
 <body class="detail gl03">
 <header class="top">
   <div class="wrap top-inner">
-    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><i></i>HITOPLUX</a>
+    <a class="brand" href="../index.html" aria-label="HITOPLUX home"><img src="LOGO.png" alt="HITOPLUX" width="276" height="156"></a>
     <nav aria-label="Main navigation" id="links">
       <a href="HITOPLUX_products.html" aria-current="page">Products</a>
       <a href="../index.html#engineering">Engineering</a>
-      <a href="../index.html#company">Company</a>
+      <a href="HITOPLUX_company.html">Company</a>
       <a href="../index.html#applications">Applications</a>
       <a href="HITOPLUX_inquiry.html">Contact</a>
     </nav>
@@ -27,9 +31,18 @@
         <h1 data-rv="mask" style="--d:.04"><span class="line"><span>HL-GL03</span></span></h1>
         <p class="sub" data-rv style="--d:.14">LED garden luminaire &middot; 75&ndash;110&nbsp;W &middot; 150&nbsp;lm/W</p>
         <p class="desc" data-rv style="--d:.2">A flat round head on an adjustable yoke &mdash; tilts &minus;90&deg; to +90&deg; so one fixture can wash a path, graze a facade or aim across a car park.</p>
-        <ul class="keys" data-rv style="--d:.26"><li>150 lm/W</li><li>IP65 &middot; IK08</li><li>&minus;90&deg; / 0&deg; / +90&deg; tilt</li><li>8-year warranty</li></ul>
+        <div class="product-marks" data-rv style="--d:.26">
+          <div class="badges hero-badges" data-count="6" role="group" aria-label="Certifications, warranty and performance">
+            <figure><img src="product-badges/enec.png" alt="ENEC"><figcaption>ENEC</figcaption></figure>
+            <figure><img src="product-badges/cb.png" alt="CB"><figcaption>CB</figcaption></figure>
+            <figure><img src="product-badges/8year.png" alt="8-year warranty"><figcaption>8-year warranty</figcaption></figure>
+            <figure><img src="product-badges/ip65.png" alt="IP65"><figcaption>IP65</figcaption></figure>
+            <figure><img src="product-badges/ik08.png" alt="IK08"><figcaption>IK08</figcaption></figure>
+            <figure><img src="product-badges/150lm.png" alt="150 lm/W"><figcaption>150 lm/W</figcaption></figure>
+          </div>
+        </div>
         <div class="actions" data-rv style="--d:.32">
-          <a class="btn" href="gl03-assets/GL03-TDS.pdf" download>Download datasheet <span aria-hidden="true">&darr;</span></a>
+          <button class="btn" type="button" data-sheet="GL03" data-size="2.9" aria-haspopup="dialog">Download datasheet <span aria-hidden="true">&darr;</span></button>
           <a class="link" data-quote="garden" href="HITOPLUX_inquiry.html?family=garden">Enquire</a>
         </div>
       </div>
@@ -140,17 +153,10 @@
     </div>
   </section>
 
-  <section class="certs">
-    <div class="wrap certs-grid">
-      <div class="badges" data-rv style="--d:0">
-        <figure><img src="gl03-assets/badge-enec.png" alt="ENEC"><figcaption>ENEC</figcaption></figure>
-        <figure><img src="gl03-assets/badge-cb.png" alt="CB"><figcaption>CB</figcaption></figure>
-        <figure><img src="gl03-assets/badge-8year.png" alt="8 year warranty"><figcaption>8-year warranty</figcaption></figure>
-        <figure><img src="gl03-assets/badge-ip65.png" alt="IP65"><figcaption>IP65</figcaption></figure>
-        <figure><img src="gl03-assets/badge-ik08.png" alt="IK08"><figcaption>IK08</figcaption></figure>
-        <figure><img src="gl03-assets/badge-150lm.png" alt="150 lm/W"><figcaption>150 lm/W</figcaption></figure>
-      </div>
-      <p class="apps" data-rv style="--d:1"><span>Garden</span><span>Park</span><span>Parking lot</span><span>Street</span><span>Walkway</span><span>Warehouse</span></p>
+  <section class="product-applications" aria-label="Applications">
+    <div class="wrap" data-rv>
+      <h2 class="kicker">Applications</h2>
+      <p class="apps"><span>Garden</span><span>Park</span><span>Parking lot</span><span>Street</span><span>Walkway</span><span>Warehouse</span></p>
     </div>
   </section>
 
@@ -161,7 +167,7 @@
       <p data-rv style="--d:.16">Tell us site type, pole height and spacing. Our team will come back with a photometric layout and the right GL03 configuration.</p>
       <div class="cta-actions" data-rv style="--d:.22">
         <a class="btn btn-light" href="mailto:sales@hitoplux.com">sales@hitoplux.com</a>
-        <a class="link link-light" href="gl03-assets/GL03-TDS.pdf" download>Download full TDS (PDF)</a>
+        <button class="link link-light" type="button" data-sheet="GL03" data-size="2.9" aria-haspopup="dialog">Download full TDS (PDF)</button>
       </div>
     </div>
   </section>

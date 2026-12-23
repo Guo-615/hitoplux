@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inquiry — HITOPLUX</title><meta name="description" content="Send a project inquiry to HITOPLUX: product family, model, quantity, application and site constraints. Reply within one business day."><meta name="theme-color" content="#201f1c">
 <link rel="stylesheet" href="lighting.css">
-<script defer src="lighting.js"></script>
+<script defer src="lenis-1.1.20.min.js"></script>
+<script defer src="lighting.js?v=smooth1"></script>
 <noscript><style>[data-rv],[data-rv] .line>span{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="inquiry inquiry">
@@ -10,6 +11,7 @@
     <nav aria-label="Main navigation" id="links">
       <a href="HITOPLUX_products.html">Products</a>
       <a href="../index.html#engineering">Engineering</a>
+      <a href="HITOPLUX_why.html">Why HITOPLUX</a>
       <a href="HITOPLUX_company.html">Company</a>
       <a href="../index.html#applications">Applications</a>
       <a href="HITOPLUX_inquiry.html" aria-current="page">Contact</a>
@@ -128,6 +130,48 @@
   var form = document.getElementById('inq-form');
   var status = document.getElementById('form-status');
   if (!form) return;
+  var projectTopic = new URLSearchParams(location.search).get('topic');
+  var usWarehouse = projectTopic === 'us-warehouse';
+  var subjectPrefix = 'Inquiry';
+  if (projectTopic === 'design') {
+    subjectPrefix = 'Lighting design inquiry';
+    document.title = 'Project design — HITOPLUX';
+    document.querySelector('.inq-copy .kicker').textContent = 'OEM & ODM';
+    document.querySelector('.inq-copy h1').innerHTML = 'Your lighting<br>brief<em>.</em>';
+    document.querySelector('.inq-lede').textContent = 'Share your site details or an existing product specification. We’ll review the optics, controls and housing with you.';
+    form.elements.details.placeholder = 'Target light levels, mounting height, layout, controls and delivery date…';
+  }
+  if (projectTopic === 'design' && new URLSearchParams(location.search).get('family') === 'street') {
+    subjectPrefix = 'Road lighting layout request';
+    document.title = 'Road lighting layout — HITOPLUX';
+    document.querySelector('.inq-copy .kicker').textContent = 'Road lighting';
+    document.querySelector('.inq-copy h1').innerHTML = 'Plan a road<br>layout<em>.</em>';
+    document.querySelector('.inq-lede').textContent = 'Tell us about the road and the lighting target. We’ll review the pole layout, wattage and lens options with you.';
+    form.elements.model.value = 'HL-SL01';
+    form.elements.details.placeholder = 'Road width, pole spacing, mounting height, road class and target light levels…';
+  }
+  if (projectTopic === 'documents' || projectTopic === 'support') {
+    var docs = projectTopic === 'documents';
+    subjectPrefix = docs ? 'Product documentation request' : 'After-sales support';
+    document.title = subjectPrefix + ' — HITOPLUX';
+    document.querySelector('.inq-copy .kicker').textContent = docs ? 'Technical documents' : 'After-sales support';
+    document.querySelector('.inq-copy h1').innerHTML = docs ? 'Request technical<br>documents<em>.</em>' : 'Help with<br>your order<em>.</em>';
+    document.querySelector('.inq-lede').textContent = docs
+      ? 'Tell us which certificates or test reports you need, or list your factory audit requirements. We’ll confirm which documents are available.'
+      : 'Send your order reference and describe the issue. We’ll review the batch records and the warranty terms for your model.';
+
+    document.querySelector('.inq-promise').style.display = 'none';
+    document.querySelector('[for="inq-details"]').firstChild.nodeValue = docs ? 'Documents needed ' : 'Order reference and issue ';
+    form.elements.details.placeholder = docs ? 'Destination market, approvals, test reports or factory audit requirements…' : 'Order number, affected quantity, installation conditions and symptoms…';
+  }
+  if (usWarehouse) subjectPrefix = 'US warehouse inquiry';
+  if (usWarehouse) {
+    document.title = 'US warehouse inquiry — HITOPLUX';
+    document.querySelector('.inq-copy .kicker').textContent = 'Hainsport, New Jersey';
+    document.querySelector('.inq-copy h1').innerHTML = 'US stock and<br>lead times<em>.</em>';
+    document.querySelector('.inq-lede').textContent = 'Tell us which lights you need and where they’re going. Our team will check availability at our New Jersey warehouse and advise on timing.';
+    form.elements.details.placeholder = 'Delivery ZIP code, requested delivery date and any special requirements…';
+  }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var d = new FormData(form);
@@ -137,7 +181,7 @@
       var v = (d.get(k) || '').toString().trim();
       if (v) lines.push(map[k] + ': ' + v);
     }
-    var subject = 'Inquiry — ' + ((d.get('family') || 'general').toString()) + (d.get('model') ? ' · ' + d.get('model') : '');
+    var subject = subjectPrefix + ' — ' + ((d.get('family') || 'general').toString()) + (d.get('model') ? ' · ' + d.get('model') : '');
     var href = 'mailto:sales@hitoplux.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
     window.location.href = href;
     status.textContent = 'Your email app should open with the inquiry prefilled — press send there and we take it from there.';

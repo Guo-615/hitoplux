@@ -686,6 +686,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #d77942;outline-offset:4p
 .scroll-cue{position:static;gap:14px;font-size:var(--label);padding:12px 0}
 .scroll-cue svg{color:var(--accent)}
 /* Company and range */
+/* About HITOPLUX shares the company page's wipe, accent and count-in. */
+@keyframes about-rule{from{transform:scaleX(0)}}
+@keyframes about-arrow{from{opacity:0;translate:-12px 12px}}
+@keyframes about-count{from{color:var(--flare);scale:.83}}
+#company .text-link{position:relative;border-color:transparent;color:var(--accent);transition-delay:.18s}
+#company .text-link:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:linear-gradient(90deg,#df422c,#ff9c37);transform-origin:left}
+#company .text-link.in:after{animation:about-rule 1.05s var(--ease-out) .25s backwards}
+#company .text-link.in span{animation:about-arrow .85s var(--ease-out) .4s backwards}
+#company .text-link:focus-visible{opacity:1;transform:none;transition:none}
+#company .stat.in strong{transform-origin:left center;animation:about-count 1.1s var(--ease-out) backwards}
+#company .stats{position:relative}
+#company .stats:before{content:"";position:absolute;inset:-1px 0 auto;height:2px;background:linear-gradient(90deg,#df422c,#ff9c37);transform-origin:left}
+.js #company .stats:not(.drawn):before{transform:scaleX(0)}
+#company .stats.drawn:before{animation:about-rule 1.25s var(--ease-out) backwards}
+#company .settled,#company .settled *,#company .settled:before,#company .settled:after,#company .stats.done:before{animation:none!important;transition:none!important}
+
 .deck{margin:0;border-radius:0;box-shadow:none}
 .deck .wrap{max-width:none;padding:var(--section) var(--edge) 0}
 .statement{grid-template-columns:1.12fr .88fr;align-items:center;gap:6vw;padding-bottom:clamp(40px,4.5vw,68px)}
@@ -1011,7 +1027,14 @@ h2{word-spacing:.03em}
   .hero .kicker,.hero h1{translate:0 var(--copy-shift,0px)}
   .hero .lede,.hero-actions{translate:0 calc(var(--copy-shift,0px) * .28)}
 }
-/* Featured families */
+/* Crossfade photographs in place. Let the old copy clear before the new copy appears. */
+.hero-slide{transition:opacity .8s ease-in-out,visibility .8s}
+.hero .glide-stack > [aria-hidden="false"],.hero .family-intro[aria-hidden="false"]{
+  opacity:1;transition:opacity .4s ease-out .32s,visibility 0s .32s
+}
+.hero .glide-stack > [aria-hidden="true"],.hero .family-intro[aria-hidden="true"]{
+  opacity:0;transition:opacity .32s ease-in,visibility 0s .32s
+}
 .hero-visual{touch-action:pan-y pinch-zoom;--control-y:8.5%}
 .hero .hero-product-wrap{position:absolute;inset:0;margin:auto;height:100%;max-width:100%}
 .hero-slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;pointer-events:none}
@@ -1050,59 +1073,25 @@ h2{word-spacing:.03em}
 .hero .hero-visual{isolation:isolate}
 .hero-orbit{pointer-events:none}
 .hero-orbit svg{display:block;transform-origin:50% 50%;overflow:visible}
-.hero-orbit .lens-arc,.hero-orbit .lens-wash{position:absolute;inset:0;border-radius:50%;opacity:0;pointer-events:none}
-.hero-orbit .lens-wash{inset:-18%;background:radial-gradient(ellipse 50% 50% at 50% 50%,#fffef8 0%,#fff9ed 34%,#ffcb804f 67%,#e8922e17 81%,transparent 100%)}
-.hero-orbit .lens-arc{
-  background:conic-gradient(from 0deg,transparent 8deg,rgba(251,167,76,.18) 58deg,rgba(255,248,209,.94) 86deg,#fff 93deg,transparent 101deg,transparent 209deg,rgba(236,122,44,.28) 251deg,transparent 286deg);
-  mask-image:radial-gradient(closest-side,transparent 48%,#0003 72%,#000b 93%,#000 96%,transparent 98%);
-  -webkit-mask-image:radial-gradient(closest-side,transparent 48%,#0003 72%,#000b 93%,#000 96%,transparent 98%);
-}
-.hero-visual .hero-slide .hero-product img.lens-glint{
-  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
-  opacity:0;pointer-events:none;filter:sepia(.2) brightness(1.7) saturate(.78);
-  mask-image:linear-gradient(110deg,transparent 35%,#0004 44%,#000b 49%,#000 50%,#0006 52%,transparent 63%);
-  mask-size:300% 100%;mask-repeat:no-repeat;
-  -webkit-mask-image:linear-gradient(110deg,transparent 35%,#0004 44%,#000b 49%,#000 50%,#0006 52%,transparent 63%);
-  -webkit-mask-size:300% 100%;-webkit-mask-repeat:no-repeat
-}
 @media(max-width:760px){
  .hero .hero-actions .btn{min-width:0}
 }
-@media (prefers-reduced-motion:reduce){
- .hero .lens-glint,.hero .lens-arc,.hero .lens-wash{display:none}
-}
 .hero h1 .line > .glide-stack{display:grid}
 .hero .family-intro > [data-lines]{display:block}
-html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-off .hero .lens-wash{display:none}
-
-.hero .aperture,.hero .aperture-trail{
- position:absolute;top:50%;left:50%;translate:-50% -50%;aspect-ratio:1;
- border-radius:50%;pointer-events:none;opacity:0;z-index:3;
- background:radial-gradient(closest-side,transparent 66%,#ffb9421a 77%,#ff9f1959 90%,#ffd173b3 95%,#fff9db 99%,white 100%);
- border:2px solid #fffdf3;box-shadow:0 0 6px 2px #fffae9,0 0 19px 6px #ffae35,0 0 48px 10px #f3771c80,inset 0 0 14px #ffdd83
-}
-.hero .aperture:before,.hero .aperture:after{
- content:"";position:absolute;inset:-4%;border:1.5px solid #ff963dc9;border-radius:50%;
-}
-.hero .aperture:after{inset:-7%;border:1px solid #fff4e1}
-.hero .aperture-trail{background:none;box-shadow:0 0 12px #ffe8af, inset 0 0 12px #ffd590;border:1px solid white}
-.hero .hero-orbit .lens-wash{background:radial-gradient(closest-side,#fffefb 9%,#ffdf9a 43%,#ffaf4366 69%,#ff943300 100%)}
 .hero .hero-orbit svg path[stroke="#c65b31"]{stroke:#ef6a25;stroke-width:2.6}
 .hero .hero-orbit svg circle[fill="#c65b31"]{fill:#ef6a25}
-@media(prefers-reduced-motion:reduce){.hero .aperture,.hero .aperture-trail{display:none}}
-.hero .rim{
-  position:absolute;inset:-3% -12%;pointer-events:none;z-index:3;
-  mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 64%,transparent 100%);
-}
-@media(max-width:760px){
- .hero .rim{inset:-2% -8%;mask-image:linear-gradient(transparent,black 15%,black 82%,transparent);-webkit-mask-image:linear-gradient(transparent,black 15%,black 82%,transparent)}
-}
 
 </style>
 <noscript><style>[data-rv],.hero .kicker,.hero .lede,.hero .hero-facts,.hero .hero-actions{opacity:1!important;transform:none!important;clip-path:none!important}.hero-product,.hero-product img{opacity:1!important;clip-path:none!important}.hero h1 .line>span{transform:none!important}
 
 </style></noscript>
+<style>
+@media(min-width:961px) and (max-width:1140px){
+ .nav{grid-template-columns:auto 1fr auto;gap:16px}
+ .nav-links{justify-content:center;gap:15px;white-space:nowrap}
+ .nav-links a{font-size:.86rem}
+}
+</style>
 </head>
 <body>
 <div class="scroll-bar" aria-hidden="true"><i></i></div>
@@ -1122,6 +1111,7 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
     <div class="nav-links">
       <a href="site/HITOPLUX_products.html">Products</a>
       <a href="#engineering">Engineering</a>
+      <a href="site/HITOPLUX_why.html">Why HITOPLUX</a>
       <a href="site/HITOPLUX_company.html">Company</a>
       <a href="#applications">Applications</a>
       <a href="site/HITOPLUX_inquiry.html">Contact</a>
@@ -1134,7 +1124,8 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
 <div class="mobile-menu" aria-hidden="true" inert data-lenis-prevent>
   <a href="site/HITOPLUX_products.html">Products</a>
   <a href="#engineering">Engineering</a>
-  <a href="site/HITOPLUX_company.html">Company</a>
+  <a href="site/HITOPLUX_why.html">Why HITOPLUX</a>
+      <a href="site/HITOPLUX_company.html">Company</a>
   <a href="#applications">Applications</a>
   <a href="site/HITOPLUX_inquiry.html">Contact</a>
   <div class="mobile-note">HITOPLUX · Street lighting · OEM &amp; ODM</div>
@@ -1156,7 +1147,7 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
       </div>
     </div>
     <div class="hero-visual" role="group" aria-label="Featured products">
-      <div class="hero-orbit" aria-hidden="true"><span class="lens-wash"></span><span class="lens-arc"></span><svg viewBox="0 0 500 500" fill="none" width="100%" height="100%">
+      <div class="hero-orbit" aria-hidden="true"><svg viewBox="0 0 500 500" fill="none" width="100%" height="100%">
         <circle cx="250" cy="250" r="242" stroke="currentColor" opacity=".32"/>
         <circle cx="250" cy="250" r="236" stroke="currentColor" opacity=".48" stroke-width="5" stroke-dasharray=".8 11.557"/>
         <circle cx="250" cy="250" r="189" stroke="currentColor" opacity=".24"/>
@@ -1196,13 +1187,13 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
 
   <section class="deck" id="company">
     <div class="wrap">
-      <div class="statement" data-line="bottom">
+      <div class="statement">
         <div>
           <p class="kicker" data-rv>What we do</p>
           <h2 data-rv="mask" data-lines style="--d:0">A luminaire is a promise: the&nbsp;road stays visible.</h2>
         </div>
         <div><p class="lede" data-rv data-lines style="--d:.2">HITOPLUX designs and manufactures outdoor and industrial LED lighting for OEM and ODM partners. Our street lighting platform is engineered around the realities of the roadside — heat, dust, vibration, salt and light that has to hold its shape for years.</p>
-        <a class="text-link" style="margin-top:16px" href="site/HITOPLUX_company.html">About HITOPLUX <span aria-hidden="true">↗</span></a></div>
+        <a class="text-link" data-rv style="margin-top:16px" href="site/HITOPLUX_company.html">About HITOPLUX <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="stats">
         <div class="stat" data-rv style="--d:0"><strong>20M+</strong><span>Luminaires manufactured and exported</span></div>
@@ -1454,6 +1445,7 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
       </div>
       <div class="footer-col">
         <h4>Company</h4>
+        <a href="site/HITOPLUX_why.html">Why HITOPLUX</a>
         <a href="site/HITOPLUX_company.html">About HITOPLUX</a>
         <a href="#engineering">Engineering</a>
         <a href="#footprint">Global footprint</a>
@@ -1548,12 +1540,18 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
         el.textContent = el.dataset.final;
         return;
       }
+      const isAbout = scope.matches('.stat');
+      if (isAbout) el.setAttribute('aria-label', el.dataset.final);
       const target = parseFloat(el.dataset.count);
       const decimals = parseInt(el.dataset.decimals, 10);
       const suffix = el.dataset.suffix;
       const start = performance.now();
       const duration = 1150;
       function step(now) {
+        if (isAbout && scope.classList.contains('settled')) {
+          el.textContent = el.dataset.final;
+          return;
+        }
         const p = clamp((now - start) / duration, 0, 1);
         const eased = 1 - Math.pow(1 - p, 3);
         el.textContent = (target * eased).toFixed(decimals) + suffix;
@@ -1593,7 +1591,31 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
   let observer = null;
   let lastPass = 0;
 
+  const about = q('#company');
+  const aboutStats = q('.stats', about);
+  let lastAboutY = Math.max(0, scrollY);
+  let returning = false;
+  function settleAbout() {
+    qa('[data-rv].in', about).forEach(el => el.classList.add('settled'));
+    if (aboutStats.classList.contains('drawn')) aboutStats.classList.add('done');
+  }
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY);
+    if (y < lastAboutY && !returning) settleAbout();
+    returning = y < lastAboutY;
+    lastAboutY = y;
+  }, {passive:true});
   function activate(el) {
+    if (el.classList.contains('in')) return;
+    if (about.contains(el)) {
+      const skip = returning ||
+        el.getBoundingClientRect().bottom < 0 || !motionOn;
+      if (skip) el.classList.add('settled');
+      if (el.matches('.stat')) {
+        aboutStats.classList.add('drawn');
+        if (skip) aboutStats.classList.add('done');
+      }
+    }
     el.classList.add('in');
     if (el.matches('.stat, .eng-stats, .foot-big')) countIn(el);
   }
@@ -2061,20 +2083,14 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
   const slides = Array.from(view.querySelectorAll('.hero-slide'));
   const descriptions = Array.from(hero.querySelectorAll('.family-intro'));
   const cta = hero.querySelector('.hero-actions .btn');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const period = 5000;
   let active = 0, timer, inView = true, touch = null;
-  let effects = [];
-  const calm = () => document.documentElement.classList.contains('motion-off');
   const stop = () => clearTimeout(timer);
   function schedule(){
     stop();
     if(!inView || document.hidden || touch || hero.querySelector('a:focus-visible')) return;
-    timer=setTimeout(()=>select((active+1)%slides.length,1),period);
+    timer=setTimeout(()=>select((active+1)%slides.length),period);
   }
-  const orbit = view.querySelector('.hero-orbit svg');
-  const wash = view.querySelector('.lens-wash');
-  const arc = view.querySelector('.lens-arc');
   const caption = view.querySelector('.hero-spec');
   const heading = hero.querySelector('h1 .line:last-child > span');
   const kicker = hero.querySelector('.hero .kicker');
@@ -2084,7 +2100,7 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
   cta.firstChild.replaceWith(action);
   const stacks = [label,heading,action,caption];
   stacks.forEach(el => el.classList.add('glide-stack'));
-  const glints = slides.map((slide,i) => {
+  slides.forEach((slide,i) => {
     const data=slide.dataset;
     const category=slot(), ending=slot(), dot=slot(), button=slot(), spec=slot();
     category.textContent=data.category+'  /  OEM & ODM';
@@ -2100,47 +2116,11 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
       else stacks[j].append(el);
     });
     const img=slide.querySelector('img');
-    const copy=img.cloneNode(false);
-    copy.className='lens-glint';copy.alt='';copy.setAttribute('aria-hidden','true');
-    copy.removeAttribute('data-para');
-    img.after(copy);
     if (img.decode) img.decode().catch(()=>{});
-    return copy;
   });
-  const easeIn='cubic-bezier(.38,0,.68,.51)';
-  const easeOut='cubic-bezier(.17,.74,.21,1)';
-  const smooth='cubic-bezier(.45,0,.18,1)';
-  const wrap=view.querySelector('.hero-product-wrap');
-  const rim=slot();rim.className='rim';wrap.append(rim);
-  for(const name of ['aperture','aperture-trail']){
-    const el=slot();el.className=name;el.setAttribute('aria-hidden','true');rim.append(el);
-  }
-  let angle=0;
-  function play(el,frames,duration,delay=0,easing=smooth){
-    const effect=el.animate(frames,{duration,delay,easing,fill:'backwards'});
-    effects.push(effect);
-  }
-  function changeText(prev,next,delay,rise,dir){
-    play(prev,[
-      {visibility:'visible',opacity:1,transform:'translateY(0)'},
-      {visibility:'visible',opacity:0,transform:'translateY('+(-dir*rise)+'em)'}
-    ],340,delay,easeIn);
-    play(next,[
-      {opacity:0,transform:'translateY('+(dir*rise*1.32)+'em)'},
-      {opacity:1,transform:'translateY(0)'}
-    ],685,delay+300,easeOut);
-  }
-  function select(index,direction){
-    if(index===active){schedule();return;}
-    const prev=active, old=slides[prev], next=slides[index];
-    const dir=direction || (index>prev?1:-1);
-    const moving=!reduce.matches && !calm() && !!next.animate;
-    const oldAngle=angle;
-    angle+=120*dir;
-    effects.forEach(a=>a.cancel());
-    effects=[];
+  const groups = [...stacks.map(el => Array.from(el.children)), descriptions];
+  function select(index){
     active=index;
-    const groups=stacks.map(el=>Array.from(el.children)).concat([descriptions]);
     slides.forEach((slide,i)=>{
       const show=i===index;
       slide.classList.toggle('current',show);
@@ -2148,69 +2128,15 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
       slide.tabIndex=show?0:-1;
       groups.forEach(items=>items[i].setAttribute('aria-hidden',String(!show)));
     });
-    cta.href=next.getAttribute('href');
-    orbit.style.transform='rotate('+angle+'deg)';
-
-
-    if(moving){
-      const radius = Math.ceil(Math.hypot(view.offsetWidth,view.offsetHeight)*.57);
-      const duration=1660, curve='cubic-bezier(.52,.04,.26,1)';
-      const circle=r=>'circle('+r+'px at 50% 50%)';
-      const aperture = view.querySelector('.aperture');
-      const halo = view.querySelector('.aperture-trail');
-      const ringSize=2*radius+'px';
-      aperture.style.width=halo.style.width=ringSize;
-      // One curve drives both the aperture and the edges of the photographs.
-      const edge=inner=>'polygon(evenodd, -55% -55%,155% -55%,155% 155%,-55% 155%,-55% -55%, '+inner+')';
-      play(old,[
-        {visibility:'visible',opacity:1,filter:'blur(0)'},
-        {visibility:'visible',opacity:.9,filter:'blur(.5px)',offset:.36},
-        {visibility:'visible',opacity:0,filter:'blur(6px)'}
-      ],duration,0,curve);
-      // Hide the old silhouette even through the transparent area of the new image.
-      const hole=r=>Array.from({length:81},(_,i)=>{
-        const a=i*Math.PI/40;
-        return 'calc(50% + '+(r*Math.cos(a)).toFixed(2)+'px) calc(50% + '+(r*Math.sin(a)).toFixed(2)+'px)';
-      }).join(',');
-      play(old,[{clipPath:edge(hole(0))},{clipPath:edge(hole(radius))}],duration,0,curve);
-      play(next,[{clipPath:circle(0)},{clipPath:circle(radius)}],duration,0,curve);
-      const move=(slide,from,to,ms)=>play(slide.querySelector('.hero-product'),[
-        {scale:String(from),rotate:(dir*(from>1?9:-8))+'deg'},
-        {scale:String(to),rotate:'0deg'}
-      ],ms,0,'cubic-bezier(.29,0,.16,1)');
-      move(next,1.46,1,1710);
-      play(old.querySelector('.hero-product'),[{scale:'1',rotate:'0deg'},{scale:'.78',rotate:(dir*-9)+'deg'}],1180,0,'ease-in-out');
-      [aperture,halo].forEach((el,i)=>{
-        play(el,[{transform:'scale(.001)'},{transform:'scale(1)'}],duration,i*115,curve);
-        play(el,[{opacity:0},{opacity:i?.64:1,offset:.28},{opacity:i?.4:.97,offset:.48},{opacity:0,offset:.82},{opacity:0}],duration,i*115,'linear');
-      });
-      play(orbit,[{transform:'rotate('+oldAngle+'deg)'},{transform:'rotate('+(oldAngle+dir*65)+'deg) scale(.84)',offset:.43},{transform:'rotate('+angle+'deg)'}],1750);
-      play(wash,[{opacity:0,transform:'scale(.44)'},{opacity:1,transform:'scale(.95)',offset:.38},{opacity:0,transform:'scale(1.2)'}],1700,0,'ease-in-out');
-      play(arc,[{opacity:0,transform:'rotate('+(oldAngle-100*dir)+'deg)'},{opacity:1,offset:.35},{opacity:.85,offset:.62},{opacity:0,transform:'rotate('+(angle+94*dir)+'deg)'}],1690);
-      if(CSS.supports('mask-image','linear-gradient(black, transparent)')){
-        const pos=x=>(dir===1?x:100-x)+'% 50%';
-        play(glints[index],[{opacity:0,maskPosition:pos(100)},{opacity:.96,maskPosition:pos(61),offset:.39},{opacity:.84,maskPosition:pos(38),offset:.62},{opacity:0,maskPosition:pos(0)}],1230,610,'ease-in-out');
-      }
-      const timing=[[140,.62],[200,.24],[330,.45],[260,.57],[270,.66]];
-      groups.forEach((items,j)=>changeText(items[prev],items[index],...timing[j],dir));
-    }else if(next.animate && !calm()){
-      const dissolve=(a,b)=>{
-        play(a,[{visibility:'visible',opacity:1},{visibility:'visible',opacity:0}],750,0,'ease-in-out');
-        play(b,[{opacity:0},{opacity:1}],750,0,'ease-in-out');
-      };
-      dissolve(old,next);
-      groups.forEach(items=>dissolve(items[prev],items[index]));
-    }
+    cta.href=slides[index].getAttribute('href');
     schedule();
   }
-
-
 
   view.addEventListener('keydown',e=>{
     if(e.key!=='ArrowLeft' && e.key!=='ArrowRight')return;
     e.preventDefault();
     const dir=e.key==='ArrowRight'?1:-1;
-    select((active+dir+slides.length)%slides.length,dir);
+    select((active+dir+slides.length)%slides.length);
     slides[active].focus({preventScroll:true});
   });
   let suppressClick=0;
@@ -2230,7 +2156,7 @@ html.motion-off .hero .lens-glint,html.motion-off .hero .lens-arc,html.motion-of
     if(e.type==='pointerup' && Math.abs(dx)>40 && Math.abs(dx)>1.3*Math.abs(dy)){
       suppressClick=performance.now()+400;
       const dir=dx<0?1:-1;
-      select((active+dir+slides.length)%slides.length,dir);
+      select((active+dir+slides.length)%slides.length);
     } else {
       schedule();
       // A mobile browser may omit the synthetic click following a swipe.

@@ -482,3 +482,9 @@ footer .wrap{padding:25px 0 30px;border-top:1px solid #ffffff30;display:flex;jus
 .gallery img{background:#fff}
 .gallery figure:hover img,.gallery figure[aria-pressed=true] img{background:#fff}
 .garden .cat .cat-media img[src*="gl01-"]{height:calc(100% - 40px);top:30px}
+
+/* Six navigation links */
+@media(min-width:961px) and (max-width:1140px){
+ .top-inner{grid-template-columns:auto 1fr auto;gap:16px}
+ .top nav{justify-content:center;gap:15px;font-size:.86rem;white-space:nowrap}
+}

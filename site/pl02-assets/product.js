@@ -50,3 +50,16 @@
   distance.addEventListener('input',update);
   update();
 })();
+
+(() => {
+  const preview = document.querySelector('.rail-preview');
+  const image = preview.querySelector('img');
+  const link = preview.querySelector('a');
+  const buttons = preview.querySelectorAll('button');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    link.href = image.src = 'pl02-assets/' + button.dataset.src;
+    image.alt = button.dataset.alt;
+  }));
+  preview.querySelector('figcaption').hidden = false;
+})();

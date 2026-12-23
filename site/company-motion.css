@@ -1,0 +1,47 @@
+/* Shared entrance motion for Company and Why HITOPLUX. */
+:is(.company,.why){--ease-out:cubic-bezier(.22,1,.36,1)}
+.headline-row,.headline-row>span,main h2>span{display:block}
+:is(.figures,.evidence ul) strong{font-variant-numeric:tabular-nums}
+@keyframes company-rise{from{opacity:0;translate:0 var(--rise,32px)}}
+@keyframes company-title{from{transform:translateY(121%)}}
+@keyframes company-rule{from{transform:scaleX(0)}}
+@keyframes company-unfold{
+  from{clip-path:inset(0 9% 30% round 12px);opacity:.25}
+  to{clip-path:inset(0 round 12px);opacity:1}
+}
+@keyframes company-focus{from{scale:1.14;translate:0 4%}to{scale:1;translate:0 0}}
+@keyframes company-label{from{clip-path:inset(0 100% 0 0);letter-spacing:.22em}to{clip-path:inset(0)}}
+@keyframes company-count{from{color:var(--flare);scale:.83}to{color:var(--ink);scale:1}}
+@media screen{
+  .headline-row{clip-path:inset(-.1em -.1em -.165em)}
+  [data-enter="intro"] .headline-row>span{animation:company-title 1.35s var(--ease-out) .15s backwards}
+  [data-enter="intro"] .headline-row+.headline-row>span{animation-delay:.32s}
+  [data-enter="intro"] .kicker{width:fit-content;animation:company-label 1.1s var(--ease-out) backwards}
+  [data-enter="intro"] .kicker:before,[data-enter="copy"].kicker:before{
+    transform-origin:left;animation:company-rule .86s var(--ease-out) backwards
+  }
+  [data-enter="intro"] :is(.lede,.intro-text),[data-enter="intro"] .actions:not(:focus-within),[data-enter="campus"] figcaption{
+    --rise:24px;animation:company-rise 1s var(--ease-out) .41s backwards
+  }
+  [data-enter="intro"] .actions:not(:focus-within){--rise:0px;animation-delay:.62s}
+  /* Keep pointer targets fixed as they fade in and receive focus. */
+  a[data-enter="copy"],button[data-enter="copy"]{--rise:0px}
+  [data-enter="campus"] figcaption{animation-delay:.7s;z-index:1}
+  [data-enter="campus"],[data-enter="photo"]{
+    animation:company-unfold 1.16s var(--ease-out) var(--wait) backwards
+  }
+  [data-enter="campus"] img,[data-enter="photo"]>img,[data-enter="photo"] .warehouse-views{
+    animation:company-focus 1.65s var(--ease-out) var(--wait) backwards
+  }
+  [data-enter="copy"]:not(:focus-within),[data-enter="number"]{animation:company-rise .94s var(--ease-out) var(--wait) backwards}
+  [data-enter="heading"]{clip-path:inset(-.1em -.1em -.14em)}
+  [data-enter="heading"]>span{animation:company-title 1.08s var(--ease-out) var(--wait) backwards}
+  [data-enter="number"] strong{transform-origin:left center;animation:company-count 1.15s var(--ease-out) var(--wait) backwards}
+  :is(.figures,.evidence ul){position:relative}
+  :is(.figures,.evidence ul):after{
+    content:"";position:absolute;inset:auto 0 -1px;height:2px;pointer-events:none;
+    background:linear-gradient(90deg,#df422c,#ff9c37);transform-origin:left
+  }
+  [data-enter="rule"]:after{animation:company-rule 1.25s var(--ease-out) .05s backwards}
+}
+@media screen{:is(.figures,.evidence ul) li.await-entry,:is(.figures,.evidence ul).await-entry:after{opacity:0}}

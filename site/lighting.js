@@ -113,3 +113,37 @@
     if(/^HL-(?:FL01|LHB01|GL01|SL01|SL02|SL04|GL02|GL03|SPL01|SPL02|SPL03|SPL04)-[0-9]{2,4}$/.test(sku) && !form.elements.model.value) form.elements.model.value=sku;
   }
 })();
+
+/* Use the same wheel response as the homepage. Touch and nested controls
+   keep their native scrolling. Lenis runs its own frames outside the hero. */
+(() => {
+  if (typeof window.Lenis !== 'function' || window.__lenis) return;
+  const scroll = new window.Lenis({
+    lerp: 0.1,
+    wheelMultiplier: 1,
+    touchMultiplier: 1.35,
+    smoothWheel: true,
+    syncTouch: false,
+    anchors: false,
+    autoRaf: true,
+    prevent: el => el.matches('dialog, textarea, select, .top nav.open'),
+    virtualScroll: ({event, deltaX, deltaY}) => {
+      if (event.type !== 'wheel') return true;
+      return !event.defaultPrevented && !event.shiftKey &&
+        Math.abs(deltaY) >= Math.abs(deltaX) && !document.querySelector('dialog[open]');
+    }
+  });
+  window.__lenis = scroll;
+
+  // Let the next interaction take over immediately, including a link to a
+  // section, a keyboard jump, a gallery selection or a modal opening.
+  function interrupt() {
+    if (scroll.isScrolling === 'smooth') scroll.reset();
+  }
+  addEventListener('pointerdown', interrupt, {capture:true, passive:true});
+  addEventListener('keydown', event => {
+    if (['PageUp','PageDown','Home','End','ArrowUp','ArrowDown',' ','Tab','Enter'].includes(event.key)) interrupt();
+  }, true);
+  addEventListener('pagehide', interrupt);
+  addEventListener('pageshow', () => scroll.resize());
+})();

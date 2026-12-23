@@ -1,7 +1,7 @@
 (() => {
   const buttons = document.querySelectorAll('[data-sheet]');
   if (!buttons.length) return;
-  const {sheet, size} = buttons[0].dataset;
+  let selected;
   const dialog = document.createElement('dialog');
   dialog.className = 'sheet-dialog';
   dialog.setAttribute('aria-labelledby', 'sheet-title');
@@ -32,11 +32,15 @@
   const get = sel => dialog.querySelector(sel);
   const form = get('form'), submit = get('[type=submit]'), error = get('.sheet-error');
   const done = get('.sheet-done'), retry = get('.sheet-done a');
-  get('h2').textContent = 'HL-' + sheet;
-  get('.sheet-file').textContent = 'PDF  ·  ' + size + ' MB';
-  get('img').src = document.querySelector('#stage').src;
+  const productImage = document.querySelector('#stage').src;
   let url;
-  buttons.forEach(btn => btn.addEventListener('click', () => dialog.showModal()));
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    selected = btn.dataset;
+    get('h2').textContent = 'HL-' + selected.sheet;
+    get('.sheet-file').textContent = 'PDF  ·  ' + selected.size + ' MB';
+    get('img').src = selected.preview || productImage;
+    dialog.showModal();
+  }));
   get('.sheet-close').onclick = () => dialog.close();
   dialog.onclose = () => {
     if (url) {
@@ -64,6 +68,7 @@
     }
     if (!form.reportValidity()) return;
     error.hidden = true;
+    const {sheet, filename} = selected;
     const data = Object.fromEntries(new FormData(form));
     const controller = new AbortController();
     const cancel = () => controller.abort();
@@ -85,7 +90,7 @@
       if (controller.signal.aborted || !dialog.open) return;
       url = URL.createObjectURL(blob);
       retry.href = url;
-      retry.download = sheet + '-TDS.pdf';
+      retry.download = filename || sheet + '-TDS.pdf';
       form.hidden = true;
       done.hidden = false;
       get('h3').focus();

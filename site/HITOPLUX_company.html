@@ -7,8 +7,12 @@
 <meta name="description" content="Meet HITOPLUX, an OEM and ODM lighting manufacturer founded in Shenzhen. Explore our Jiangmen factory, lighting lab, quality checks and international support.">
 <meta name="theme-color" content="#201f1c">
 <link rel="stylesheet" href="lighting.css">
-<link rel="stylesheet" href="company.css">
-<script defer src="lighting.js"></script>
+<link rel="stylesheet" href="company.css?v=entry5">
+<link rel="stylesheet" href="company-motion.css?v=entry6">
+<script defer src="lenis-1.1.20.min.js"></script>
+<script defer src="lighting.js?v=smooth1"></script>
+<script defer src="warehouse.js?v=clean4"></script>
+<script defer src="company-motion.js?v=entry5"></script>
 </head>
 <body class="company">
 <header class="top">
@@ -17,6 +21,7 @@
     <nav aria-label="Main navigation" id="links">
       <a href="HITOPLUX_products.html">Products</a>
       <a href="../index.html#engineering">Engineering</a>
+      <a href="HITOPLUX_why.html">Why HITOPLUX</a>
       <a href="HITOPLUX_company.html" aria-current="page">Company</a>
       <a href="../index.html#applications">Applications</a>
       <a href="HITOPLUX_inquiry.html">Contact</a>
@@ -29,17 +34,17 @@
   <section class="intro wrap">
     <div class="pair">
       <div><p class="kicker">About HITOPLUX</p>
-        <h1>LED lighting<br>for your brand<em>.</em></h1>
+        <h1><span class="headline-row"><span>LED lighting</span></span> <span class="headline-row"><span>for your brand<em>.</em></span></span></h1>
       </div>
       <div class="intro-copy">
         <p class="lede">Founded in Shenzhen in 2014, HITOPLUX designs and manufactures LED luminaires for OEM and ODM partners. Bring us a product specification or start with a model from our range.</p>
         <div class="actions"><a class="btn" href="HITOPLUX_inquiry.html">Discuss a project <span aria-hidden="true">↗</span></a><a class="link" href="HITOPLUX_products.html">Explore products <span aria-hidden="true">↗</span></a></div>
       </div>
     </div>
-    <figure class="campus">
+    <div class="campus-frame"><figure class="campus">
       <img src="company-assets/jiangmen.jpg" width="2848" height="1600" fetchpriority="high" alt="Exterior of the Jiangmen production base">
       <figcaption><span>Jiangmen, China</span><span>850,000 sq ft production base</span></figcaption>
-    </figure>
+    </figure></div>
     <ul class="figures">
       <li><strong>20M<span>+</span></strong>Luminaires manufactured and exported</li>
       <li><strong>120<span>+</span></strong>Export markets</li>
@@ -50,17 +55,17 @@
   <section class="development wrap block pair">
     <div class="copy">
       <p class="kicker">Product development</p>
-      <h2>What does your site need?</h2>
+      <h2><span>What does your site need?</span></h2>
       <p>For a road project, pole height and spacing tell our engineers where the light needs to fall. We simulate the beam, select the optics and check how the housing will dissipate heat.</p>
       <p>If you already have a design, we can review the mechanical drawings, driver requirements and packaging with you before production.</p>
-      <a class="link" href="HITOPLUX_street.html">Compare street lights ↗</a>
+      <a class="link" href="HITOPLUX_street.html">Compare street lights <span aria-hidden="true">↗</span></a>
     </div>
-    <img class="lens" src="company-assets/optics.jpg" width="1280" height="853" alt="Illustration of a lens distributing light across a road" loading="lazy">
+    <div class="optical"><img class="lens" src="company-assets/optics.jpg" width="1280" height="853" alt="Illustration of a lens distributing light across a road" loading="lazy"></div>
   </section>
-  <section class="lab block">
+  <section class="lab block" id="laboratory">
     <div class="wrap">
       <div class="pair">
-        <div><p class="kicker">Inside the lab</p><h2>How we test a design</h2></div>
+        <div><p class="kicker">Inside the lab</p><h2><span>How we test a design</span></h2></div>
         <p class="lede">The tests depend on your model and its operating environment. Ask our engineers which measurements apply to your specification.</p>
       </div>
       <div class="tests">
@@ -70,11 +75,11 @@
       </div>
     </div>
   </section>
-  <section class="quality block wrap pair">
+  <section class="quality block wrap pair" id="quality">
     <div class="photo"><img src="company-assets/production.png" alt="Illustration of a luminaire assembly line" loading="lazy"></div>
     <div class="copy">
       <p class="kicker">Quality control</p>
-      <h2>From sample to shipment</h2>
+      <h2><span>From sample to shipment</span></h2>
       <p>We exported over 1.05 million luminaires in 2025. Our ISO 9001 quality process tracks materials and inspection results through production.</p>
       <div class="checks">
         <details name="checks" open><summary>Materials and suppliers</summary><p>We qualify suppliers, confirm material specifications and record incoming inspection results before parts enter the warehouse.</p></details>
@@ -82,27 +87,45 @@
         <details name="checks"><summary>Packaging and dispatch</summary><p>We check the final packaging and inspect finished goods before release. Batch records link production to dispatch.</p></details>
         <details name="checks"><summary>After-sales support</summary><p>If you report a problem, our team uses the 8D method to identify the cause, take corrective action and check that the fix works.</p></details>
       </div>
+      <a class="link" href="HITOPLUX_why.html#quality">See batch tracking and certificates <span aria-hidden="true">↗</span></a>
     </div>
   </section>
   <section class="field block">
-    <div class="wrap"><p class="kicker">Project applications</p><h2>Lighting in the field</h2>
+    <div class="wrap"><p class="kicker">Project applications</p><h2><span>Lighting in the field</span></h2>
       <div class="projects">
         <a href="HITOPLUX_street.html"><img loading="lazy" src="company-assets/road.jpg" alt="Street lights along a coastal road at sunset"><span>Street lights</span></a>
         <a href="HITOPLUX_sports.html"><img loading="lazy" src="company-assets/stadium.png" alt="Stadium lights illuminating a pitch at night"><span>Stadium lights</span></a>
       </div>
     </div>
   </section>
-  <section class="network block wrap pair">
-    <div class="copy"><p class="kicker">Our locations</p><h2>Where we work</h2><p>Our teams in China and Indonesia support product development and manufacturing. Our New Jersey warehouse serves US customers.</p></div>
-    <ul>
+  <section class="network block wrap" id="us-warehouse" aria-labelledby="warehouse-heading">
+    <div class="pair">
+      <div class="copy">
+        <p class="kicker">Global network</p>
+        <h2 id="warehouse-heading"><span>US warehousing and service</span></h2>
+        <p>Our 22,000 sq ft warehouse in Hainsport, New Jersey, supports US customers with local storage and after-sales service.</p>
+        <p>Planning a US delivery? Send us the model, quantity and destination ZIP code so we can check stock and lead time for your order.</p>
+        <a class="link" href="HITOPLUX_inquiry.html?topic=us-warehouse">Ask about US availability <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="warehouse" aria-label="US warehouse photos" aria-roledescription="carousel" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight Space">
+        <div class="warehouse-views">
+          <img src="company-assets/hainsport-exterior.jpg" width="882" height="588" loading="lazy" alt="Exterior of the Hainsport warehouse" aria-hidden="false">
+          <img src="company-assets/hainsport-warehouse.jpg" width="1707" height="1280" loading="lazy" alt="Pallets of boxed LED luminaires along the warehouse aisle" aria-hidden="true">
+          <img src="company-assets/hainsport-racks.jpg" width="1707" height="1280" loading="lazy" alt="Pallet racks holding boxed lighting products" aria-hidden="true">
+        </div>
+        <figcaption>
+          <div class="warehouse-place"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span>Hainsport, New Jersey, USA</span></div>
+        </figcaption>
+      </figure>
+    </div>
+    <ul aria-label="Engineering and manufacturing locations">
       <li><h3>Shenzhen, China</h3><span>R&amp;D and sales</span></li>
-      <li><h3>Jiangmen, China</h3><span>Manufacturing and testing</span></li>
-      <li><h3>Batam, Indonesia</h3><span>Manufacturing</span></li>
-      <li><h3>Hainsport, NJ, USA</h3><span>Warehousing and service</span></li>
+      <li><h3>Jiangmen, China</h3><span>Manufacturing and testing · 850,000 sq ft</span></li>
+      <li><h3>Batam, Indonesia</h3><span>Manufacturing · 54,000 sq ft</span></li>
     </ul>
   </section>
   <section class="cta-sec"><div class="wrap cta-grid"><div>
-    <h2>What are you sourcing?</h2><p>Tell us the application, destination market, quantity and delivery date. We’ll help you choose a model or review a custom design.</p></div>
+    <h2><span>What are you sourcing?</span></h2><p>Tell us the application, destination market, quantity and delivery date. We’ll help you choose a model or review a custom design.</p></div>
     <a class="btn" href="HITOPLUX_inquiry.html">Send your requirements <span aria-hidden="true">↗</span></a>
   </div></section>
 </main>

@@ -51,28 +51,46 @@
 .field{background:var(--paper)}
 .projects{grid-template-columns:repeat(2,1fr)}
 .projects a{aspect-ratio:1.66;background:var(--ink)}
-.projects img{transform:scale(1.01);object-position:50% 65%;transition:transform .7s var(--ease)}
+.projects img{transform:scale(1.01);object-position:50% 65%}
 .projects a:last-child img{transform:scale(1.12);object-position:50% 47%}
-.projects a:hover img{transform:scale(1.16)}
 .projects span{padding-top:120px;font:610 clamp(1.45rem,2.1vw,2rem)/1.2 var(--display);letter-spacing:-.035em}
 .projects span:after{content:"↗";display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffffaa;border-radius:50%;font-size:1.25rem}
 .projects a:hover span:after{background:var(--cream);color:var(--ink)}
-.network{align-items:start}
-.network li{border-top:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:3px 14px;padding:19px 0}
-.network li:last-child{border-bottom:1px solid var(--line)}
-.network li span{font-size:var(--detail);color:var(--muted)}
+.network .pair{grid-template-columns: .9fr 1.1fr}
+.warehouse{position:relative;overflow:hidden;border-radius:12px;background:var(--sand);container-type:inline-size;touch-action:pan-y pinch-zoom}
+.warehouse-views{position:relative;aspect-ratio:4/3}
+.warehouse-views img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.warehouse-views img:first-child{object-position:30% center}
+.warehouse-views img[aria-hidden=false]{opacity:1}
+.warehouse:focus-visible{outline:3px solid var(--flare);outline-offset:4px}
+.warehouse figcaption{position:absolute;z-index:2;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;padding:76px 24px 20px;background:linear-gradient(transparent,rgba(17,16,13,.86));color:white;font-size:.93rem;font-weight:500}
+.warehouse-place{display:flex;align-items:center;gap:8px}
+.warehouse-place svg{color:var(--soft);flex:none}
+@container (max-width:420px){
+  .warehouse figcaption{padding:50px 14px 14px;font-size:.83rem}
+}
+.network ul{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:32px;margin-top:clamp(36px,4vw,60px)}
+.network li{padding-right:22px}
+.network li+li{border-left:1px solid var(--line);padding-left:clamp(22px,3vw,48px)}
+.network li:last-child{padding-right:0}
+.network li span{display:block;margin-top:6px;color:var(--muted);font-size:var(--detail);text-wrap:pretty}
 .company footer .wrap{align-items:center}
 .company footer a:hover{color:white}
 @media(max-width:1030px){
  .intro .pair{grid-template-columns:1fr 1fr;align-items:center}
  .intro .actions{gap:14px}
  .intro .btn{padding-inline:16px}
- .network li{flex-direction:column}
+ .network .pair{gap:32px}
  .quality .photo{aspect-ratio:4/5}
 }
 @media(max-width:820px){
  .pair,.intro .pair,.projects,.tests{grid-template-columns:1fr;gap:26px}
  .intro h1{font-size:clamp(2.75rem,11.5vw,4.4rem)}
+ .network .pair,.network ul{grid-template-columns:1fr}
+
+ .network ul{padding:0;margin-top:28px}
+ .network li,.network li+li{border-left:0;border-bottom:1px solid var(--line);padding:18px 0}
+ .network li span{margin-top:4px}
  .intro-copy{padding:0}
  .campus img{height:clamp(260px,57vw,370px)}
  .campus figcaption{flex-direction:column;align-items:start;padding:65px 18px 16px;font-size:.85rem}
@@ -92,5 +110,20 @@
  .intro .actions{flex-direction:column;align-items:start}
  .figures strong{font-size:2.2rem}
 }
-@media(prefers-reduced-motion:reduce){.projects img{transition:none}}
-
+.optical{overflow:hidden;position:relative;border-radius:12px;align-self:center}
+@media screen{
+  .company .link span,.company .btn span{display:inline-block;transition:transform .35s var(--ease-out)}
+  .checks summary{transition:color .3s ease}
+  .checks details[open] p{--rise:9px;animation:company-rise .42s var(--ease-out)}
+  .projects span:after{transition:background .35s,color .35s,transform .35s var(--ease-out)}
+}
+@keyframes campus-open{from{clip-path:inset(0 var(--gutter) round 12px)}to{clip-path:inset(0 round 12px)}}
+.campus-frame{margin-top:clamp(34px,3.7vw,56px)}
+.campus-frame .campus{margin-top:0}
+.campus-frame.wide{--gutter:min(4vw,70px);margin-inline:calc(-1 * var(--gutter));clip-path:inset(0 var(--gutter) round 12px)}
+.campus-frame.wide figcaption{padding-inline:calc(clamp(18px,2vw,30px) + var(--gutter))}
+.campus-frame.wide.expand{clip-path:inset(0 round 12px)}
+.campus-frame[data-enter="expand"]{animation:campus-open 1.05s var(--ease-out) backwards}
+@media (hover:hover) and (pointer:fine){
+  .company :is(.link,.btn):is(:hover,:focus-visible) span,.projects a:is(:hover,:focus-visible) span:after{transform:translate(3px,-3px)}
+}

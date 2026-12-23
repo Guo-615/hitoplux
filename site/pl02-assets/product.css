@@ -59,3 +59,30 @@
 .pl02 .spec-list li{padding:11px 0}
 .pl02 .installation .range-copy h2{max-width:16ch}
 @media(max-width:460px){.pl02 .beam-demo{padding:0 12px 13px}.pl02 .estimate{font-size:.81rem}.pl02 .estimate output{font-size:1.15rem}.pl02 .spec-v{font-size:1.05rem}.pl02 .watt-chips button{flex:1;padding:7px}.pl02 .spec-group-head{flex-wrap:wrap;gap:8px}.pl02 .specbar strong{font-size:clamp(1.2rem,6vw,1.65rem)}}
+
+/* Track system */
+.pl02 .track-kit{background:var(--paper-2);padding-bottom:var(--space)}
+.track-kit .range-grid{padding-top:clamp(40px,5vw,74px);border-top:1px solid var(--line)}
+.track-kit h2{margin:16px 0 18px;line-height:1.12}
+.rail-specs{display:flex;gap:clamp(18px,4vw,58px);margin:24px 0 28px}
+.rail-specs dt,.rail-download small{color:var(--muted);font-size:.875rem}
+.rail-specs dd{margin-top:6px;font:600 clamp(1rem,1.42vw,1.24rem)/1.35 var(--display);letter-spacing:-.022em}
+.rail-download{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px}
+.rail-preview{overflow:hidden;border-radius:14px;border:1px solid var(--line);background:#fff}
+.rail-preview a{display:block;cursor:zoom-in}
+.rail-preview img{display:block;width:100%;aspect-ratio:1326/735;height:auto;object-fit:cover}
+.rail-preview figcaption:not([hidden]){display:flex;background:var(--paper);border-top:1px solid var(--line)}
+.rail-preview button{position:relative;flex:1;min-height:52px;font-size:clamp(.8rem,1.1vw,.95rem);font-weight:500;color:var(--muted)}
+.rail-preview button:is([aria-pressed=true],:hover){color:var(--accent)}
+.rail-preview button[aria-pressed=true]::after{content:"";position:absolute;bottom:0;left:12%;right:12%;height:2px;background:var(--flare)}
+.rail-preview :focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+@media(max-width:960px){
+ .track-kit .range-grid{row-gap:24px}
+ .track-kit .range-copy p:not(.kicker){max-width:60ch}
+}
+@media(max-width:480px){
+ .rail-specs{justify-content:space-between;margin:18px 0 22px}
+ .rail-download .btn{font-size:.85rem;min-height:46px;padding-inline:15px;gap:10px}
+ .rail-download small{font-size:.78rem}
+ .rail-preview button{font-size:.76rem;min-height:46px}
+}

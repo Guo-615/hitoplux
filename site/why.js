@@ -76,7 +76,8 @@
       });
     }
     if(i===1){
-      const truck=piece('forklift'),forks=piece('forks'),box=piece('rack-carton');
+      // Only the two tines pass beneath the carton. The mast and carriage stay in front.
+      const truck=piece('forklift'),forks=piece('forks'),tines=piece('fork-tines'),box=piece('rack-carton');
       return time=>{
         const p=(time/8000+.265)%1;
         // The two approach curves join only while the vehicle is off the apron.
@@ -87,10 +88,13 @@
         const y=34*ramp(p,.03,.315);
         shift(truck,offset-25,0);
         shift(forks,0,0,height);
+        shift(tines,offset-25,0,height);
         roll(hubs,(offset-25)*180/(Math.PI*6));
         shift(box,119*departure,y,Math.max(0,height-.95));
         fade(box,ramp(p,0,.085)*(1-ramp(p,.83,.974)));
-        fade(truck,ramp(p,0,.05)-ramp(p,.9,1));
+        const visibility=ramp(p,0,.05)-ramp(p,.9,1);
+        fade(truck,visibility);
+        fade(tines,visibility);
       };
     }
     if(i===2){

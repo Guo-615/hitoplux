@@ -60,14 +60,47 @@
     } else if (!reduce.matches) stage.animate([{opacity:.35},{opacity:1}],{duration:270});
   }
   thumbs.forEach((button,i) => button.addEventListener('click',()=>view(i)));
-  photo.onclick = () => { viewer.showModal(); view(index); };
+  const mounts = [...document.querySelectorAll('.mount-option')];
+  const details = viewer.querySelector('.mount-description');
+  let mountIndex = -1;
+  function showMount(i) {
+    mountIndex=(i+mounts.length)%mounts.length;
+    const item=mounts[mountIndex];
+    magnify(false);
+    large.src=item.href;
+    large.alt=item.querySelector('img').alt;
+    viewer.querySelector('span').textContent=item.querySelector('strong').textContent+' · 0'+(mountIndex+1)+' / 06';
+    details.querySelector('p').textContent=item.dataset.info;
+    const enquiry=new URL(q('.config-action').href);
+    enquiry.searchParams.set('mount',item.dataset.mount);
+    details.querySelector('a').href=enquiry.href;
+  }
+  mounts.forEach((item,i)=>item.addEventListener('click',e=>{
+    if (e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!viewer.showModal) return;
+    e.preventDefault();
+    details.hidden=false;
+    viewer.setAttribute('aria-label','Mounting options');
+    viewer.showModal();
+    showMount(i);
+  }));
+  function step(direction) {
+    if (mountIndex>=0) showMount(mountIndex+direction);
+    else view(index+direction);
+  }
+  photo.onclick = () => {
+    mountIndex=-1;
+    details.hidden=true;
+    viewer.setAttribute('aria-label','Product images');
+    viewer.showModal();
+    view(index);
+  };
   viewer.querySelector('.close').onclick = () => viewer.close();
-  viewer.querySelector('[aria-label="Previous view"]').onclick = () => view(index-1);
-  viewer.querySelector('[aria-label="Next view"]').onclick = () => view(index+1);
+  viewer.querySelector('[aria-label="Previous view"]').onclick = () => step(-1);
+  viewer.querySelector('[aria-label="Next view"]').onclick = () => step(1);
   viewer.onclick = e => {if(e.target===viewer) viewer.close()};
   viewer.onkeydown = e => {
-    if (e.key==='ArrowRight') view(index+1);
-    if (e.key==='ArrowLeft') view(index-1);
+    if (e.key==='ArrowRight') step(1);
+    if (e.key==='ArrowLeft') step(-1);
   };
   const cct=q('#cct');
   function update(){

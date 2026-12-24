@@ -87,3 +87,65 @@ body:has(.viewer[open]){overflow:hidden}
   .scl01 .spec-group-head{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.scl01 .stage img{transform:none}}
+
+/* Keep horizontal brackets and full-height suspension hardware visible together. */
+.scl01 .mount-jump{display:table;width:fit-content;margin-top:7px;color:var(--accent);font-size:.94rem;font-weight:500;border-bottom:1px solid currentColor}
+.mount-jump span{margin-left:4px}
+.scl01 .mount-jump:hover{color:var(--ink)}
+.mounts{background:var(--paper);border-bottom:1px solid var(--line);padding-block:clamp(48px,5.2vw,80px)}
+.mounts .sec-head{margin-bottom:clamp(26px,2.6vw,40px)}
+.mounts .sec-head>p{max-width:47ch}
+.mount-grid{display:grid;grid-template-columns:1.4fr 1.4fr 1fr 1fr;grid-template-rows:repeat(2,clamp(200px,16.9vw,254px));gap:clamp(12px,1.1vw,17px)}
+.mount-option{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;overflow:hidden;border:1px solid #3d342418;border-radius:14px;position:relative;background:linear-gradient(140deg,#fdfbf7,#e8e2d9);cursor:zoom-in}
+.mount-option[data-mount=cables]{grid-area:1/3/3/4}
+[data-mount=cables] .mount-photo img,.viewer img[src$="mount-cables.webp"]{filter:drop-shadow(0 0 .6px #231a11b0) drop-shadow(0 10px 8px #3d301c24)}
+.mount-option[data-mount=stem]{grid-area:1/4/3/5}
+.mount-photo{display:block;min-height:0;position:relative}
+.mount-photo img{position:absolute;top:8%;left:5%;width:90%;height:87%;object-fit:contain;filter:drop-shadow(0 11px 9px #3d301c24);transition:transform .5s var(--ease)}
+:is([data-mount=cables],[data-mount=stem]) .mount-photo img{object-position:center bottom;top:5%;height:91%}
+.mount-label{display:flex;align-items:center;gap:6px;justify-content:space-between;padding:10px clamp(14px,1.4vw,22px) 18px;text-align:left}
+.mount-label strong{font:640 clamp(1rem,1.26vw,1.21rem)/1.25 var(--display);letter-spacing:-.025em}
+.mount-label svg{flex-shrink:0;color:var(--accent)}
+.mount-option:is(:hover,:focus-visible){border-color:var(--flare)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .mount-option:hover .mount-photo img{transform:scale(1.055)}
+}
+.mount-note{margin-top:18px;color:var(--muted);font-size:.875rem}
+.viewer .mount-description[hidden]{display:none}
+.viewer .mount-description{padding:18px 0 0;border-top:1px solid var(--line);text-align:left;justify-content:space-between}
+.mount-description p{max-width:66ch;color:var(--muted)}
+.mount-description .btn{flex-shrink:0}
+.viewer:has(.mount-description:not([hidden])){grid-template-rows:minmax(0,1fr) auto auto;max-width:1080px}
+@media(min-width:961px) and (max-height:850px){
+ .mounts{padding-block:36px}
+ .mounts .sec-head{margin-bottom:26px}
+ .mount-grid{grid-template-rows:repeat(2,clamp(178px,26vh,223px))}
+}
+@media(max-width:960px){
+ .mount-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,clamp(123px,27vw,236px)) clamp(237px,55vw,440px)}
+ .mount-option[data-mount=cables],.mount-option[data-mount=stem]{grid-area:auto}
+ .mounts .sec-head{gap:12px}
+ .mounts .sec-head>p{max-width:60ch}
+}
+@media(max-width:760px){
+ .mounts{padding-block:32px}
+ .mount-grid{gap:10px}
+ .mount-option{border-radius:10px}
+ .mount-label{padding:6px 10px 13px}
+ .mount-label strong{font-size:clamp(.84rem,3.65vw,1rem)}
+ .mount-label svg{width:13px}
+ .mount-note{font-size:.81rem;line-height:1.5}
+ .viewer .mount-description{padding-top:12px;flex-direction:column;align-items:stretch;gap:12px;font-size:.9rem}
+ .viewer .mount-description .btn{min-height:46px}
+ .viewer:has(.mount-description:not([hidden])){height:90dvh}
+}
+@media(max-width:380px){
+ .mount-label svg{display:none}
+ .mount-label{justify-content:center}
+}
+@media(max-height:520px){
+ .viewer:has(.mount-description:not([hidden])){height:96dvh;gap:6px;padding:8px}
+ .viewer .mount-description{padding-top:5px;align-items:center;justify-content:center}
+ .viewer .mount-description p{display:none}
+ .viewer .mount-description .btn{min-height:38px;padding-block:6px}
+}

@@ -97,6 +97,9 @@
       if(['70','80'].includes(cri)) parts.push('Ra '+cri);
       if(battery==='yes') parts.push('Emergency battery');
       if(battery==='no') parts.push('No battery');
+      const mountNames = {"side":"Side brackets","trim":"Flat trim frame","ceiling":"Surface bracket","hook":"Hook mount","cables":"Cable suspension","stem":"Pendant stem"};
+      const mount = param.get('mount');
+      if(Object.hasOwn(mountNames,mount)) parts.push(mountNames[mount]);
       form.elements.model.value=parts.join(' · ');
       form.elements.details.placeholder='Ceiling height, opening dimensions, target illuminance and project timeline…';
     }

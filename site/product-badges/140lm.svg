@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224">
+  <title>140 lm/W</title>
+  <g fill="none">
+    <path stroke="#332b2a" stroke-width="7" d="M95.5 40V4h33v36"/>
+    <circle stroke="#332b2a" stroke-width="7" cx="112" cy="76" r="39"/>
+    <path stroke="#332b2a" stroke-width="8" d="M37 76h27m96 0h27M59 23l19 19m68 0 19-19M59 129l19-19m68 0 19 19m-53-5v26"/>
+    <rect x="2" y="2" width="220" height="220" rx="10" stroke="#000" stroke-width="4"/>
+  </g>
+  <text x="112" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="bold" textLength="190" lengthAdjust="spacingAndGlyphs">140lm/W</text>
+</svg>

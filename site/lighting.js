@@ -16,7 +16,7 @@
   matchMedia('(max-width:960px)').addEventListener('change',()=>toggle(false));
   const quote = q('[data-quote]');
   const form = q('#inq-form');
-  const familyNames = {"track": "Track lights", "parking": "Parking lights", "flood": "Floodlights", "street": "Street lights", "sports": "Stadium lights", "garden": "Garden lights", "highbays": "Highbays", "linear-highbays": "Linear highbays", "panels": "Panel lights"};
+  const familyNames = {"canopy": "Canopy lights", "track": "Track lights", "parking": "Parking lights", "flood": "Floodlights", "street": "Street lights", "sports": "Stadium lights", "garden": "Garden lights", "highbays": "Highbays", "linear-highbays": "Linear highbays", "panels": "Panel lights"};
   if (quote) {
     function updateChoice() {
       const sku = q('#model').textContent.trim();
@@ -90,6 +90,16 @@
     const family=familyNames[param.get('family')];
     if(typeof family==='string' && !form.elements.family.value) form.elements.family.value=family;
     const sku=param.get('model');
+    if(param.get('family')==='canopy' && sku==='HL-SCL01-100XXX' && !form.elements.model.value){
+      const cct=param.get('cct'), cri=param.get('cri'), battery=param.get('battery');
+      const parts=[sku,'100 W','90°'];
+      if(/^[0-9]{4}$/.test(cct) && +cct>=3000 && +cct<=6500) parts.push(cct+' K');
+      if(['70','80'].includes(cri)) parts.push('Ra '+cri);
+      if(battery==='yes') parts.push('Emergency battery');
+      if(battery==='no') parts.push('No battery');
+      form.elements.model.value=parts.join(' · ');
+      form.elements.details.placeholder='Ceiling height, opening dimensions, target illuminance and project timeline…';
+    }
     if(param.get('family')==='parking' && /^HL-PL01-(20|25|30|35|40)XXX$/.test(sku) && !form.elements.model.value){
       const cct=param.get('cct'),optic=param.get('optic');
       const parts=[sku,sku.slice(8,10)+' W'];
